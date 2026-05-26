@@ -1,0 +1,3878 @@
+{
+  "content": [
+    {
+      "id": "412436c9",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "rgba(255,255,255,0.97)",
+        "padding": {
+          "unit": "px",
+          "top": "12",
+          "right": "0",
+          "bottom": "12",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_border": "solid",
+        "border_width": {
+          "unit": "px",
+          "top": "0",
+          "right": "0",
+          "bottom": "1",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_color": "#DADFE3",
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "30",
+        "sticky": "top",
+        "sticky_on": [
+          "desktop",
+          "tablet",
+          "mobile"
+        ],
+        "_z_index": 100
+      },
+      "elements": [
+        {
+          "id": "234f99f7",
+          "elType": "column",
+          "settings": {
+            "_column_size": 25,
+            "_inline_size": 25,
+            "content_vertical_alignment": "center"
+          },
+          "elements": [
+            {
+              "id": "4376918d",
+              "elType": "widget",
+              "settings": {
+                "image": {
+                  "url": "https://regalosevalyn.cl/wp-content/uploads/2024/09/cropped-evalyn-regalos-corporativos.png",
+                  "id": "",
+                  "alt": "Evalyn Regalos Corporativos",
+                  "source": "library"
+                },
+                "image_size": "full",
+                "align": "left",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "0",
+                  "right": "0",
+                  "bottom": "0",
+                  "left": "0",
+                  "isLinked": true
+                },
+                "width": {
+                  "unit": "px",
+                  "size": 160,
+                  "sizes": []
+                },
+                "link_to": "custom",
+                "link": {
+                  "url": "https://regalosevalyn.cl/",
+                  "is_external": "",
+                  "nofollow": ""
+                }
+              },
+              "elements": [],
+              "widgetType": "image"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "09312d14",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "center"
+          },
+          "elements": [
+            {
+              "id": "3d228683",
+              "elType": "widget",
+              "settings": {
+                "editor": "<div style=\"display:flex;gap:28px;justify-content:center;flex-wrap:wrap;font-size:12px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;\"><a href=\"https://regalosevalyn.cl/nosotros/\" style=\"color:#373E50;\">Nosotros</a><a href=\"https://regalosevalyn.cl/tienda/\" style=\"color:#373E50;\">Tienda</a><a href=\"https://regalosevalyn.cl/kit-bienvenida-corporativo/\" style=\"color:#373E50;\">Kit Bienvenida</a><a href=\"#\" style=\"color:#8EA39E;border-bottom:2px solid #8EA39E;padding-bottom:4px;\">Personalización</a><a href=\"https://regalosevalyn.cl/preguntas-frecuentes/\" style=\"color:#373E50;\">FAQ's</a><a href=\"https://regalosevalyn.cl/contacto/\" style=\"color:#373E50;\">Contacto</a></div>",
+                "text_color": "#373E50",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.6,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "43ef039e",
+          "elType": "column",
+          "settings": {
+            "_column_size": 25,
+            "_inline_size": 25,
+            "content_vertical_alignment": "center"
+          },
+          "elements": [
+            {
+              "id": "c3d3a240",
+              "elType": "widget",
+              "settings": {
+                "text": "Cotizar",
+                "link": {
+                  "url": "#cotizar",
+                  "is_external": "",
+                  "nofollow": "",
+                  "custom_attributes": ""
+                },
+                "align": "right",
+                "background_color": "#8EA39E",
+                "button_text_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "6",
+                  "right": "6",
+                  "bottom": "6",
+                  "left": "6",
+                  "isLinked": true
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "10",
+                  "right": "24",
+                  "bottom": "10",
+                  "left": "24",
+                  "isLinked": false
+                },
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "button"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "e350630f",
+      "elType": "section",
+      "settings": {
+        "background_background": "gradient",
+        "background_color": "#F6F2EF",
+        "background_color_b": "#DADFE3",
+        "background_gradient_angle": {
+          "unit": "deg",
+          "size": 135,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "120",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "20"
+      },
+      "elements": [
+        {
+          "id": "0cb611f7",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "eb6cc461",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #DADFE3;padding:8px 16px;border-radius:40px;font-size:13px;font-weight:500;color:#8EA39E;\">★ Fotomontaje gratuito en cada cotización</span>",
+                "text_color": "#8EA39E",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "4a9874f0",
+              "elType": "widget",
+              "settings": {
+                "title": "Tu Marca en Cada <span style=\"color:#8EA39E;\">Detalle</span>",
+                "header_size": "h1",
+                "title_color": "#373E50",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 42,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.15,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "23f43ef9",
+              "elType": "widget",
+              "settings": {
+                "editor": "Personalizamos tus regalos corporativos con 8 técnicas profesionales. Desde grabado láser hasta bordado, cada producto lleva la identidad de tu empresa.",
+                "text_color": "#4a5268",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 17,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "7582082f",
+              "elType": "section",
+              "settings": {
+                "structure": "20",
+                "gap": "narrow"
+              },
+              "elements": [
+                {
+                  "id": "66e12f5b",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 50,
+                    "_inline_size": 50
+                  },
+                  "elements": [
+                    {
+                      "id": "06db9638",
+                      "elType": "widget",
+                      "settings": {
+                        "text": "Cotizar Personalización",
+                        "link": {
+                          "url": "#cotizar",
+                          "is_external": "",
+                          "nofollow": "",
+                          "custom_attributes": ""
+                        },
+                        "align": "left",
+                        "background_color": "#8EA39E",
+                        "button_text_color": "#FFFFFF",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "8",
+                          "right": "8",
+                          "bottom": "8",
+                          "left": "8",
+                          "isLinked": true
+                        },
+                        "text_padding": {
+                          "unit": "px",
+                          "top": "16",
+                          "right": "32",
+                          "bottom": "16",
+                          "left": "32",
+                          "isLinked": false
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "button"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "a552257e",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 50,
+                    "_inline_size": 50
+                  },
+                  "elements": [
+                    {
+                      "id": "431df77f",
+                      "elType": "widget",
+                      "settings": {
+                        "text": "WhatsApp",
+                        "link": {
+                          "url": "https://wa.me/56987850487?text=Hola%2C%20quiero%20cotizar%20personalizaci%C3%B3n%20de%20productos%20corporativos",
+                          "is_external": "on",
+                          "nofollow": "",
+                          "custom_attributes": ""
+                        },
+                        "align": "left",
+                        "background_color": "#FFFFFF",
+                        "button_text_color": "#373E50",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "8",
+                          "right": "8",
+                          "bottom": "8",
+                          "left": "8",
+                          "isLinked": true
+                        },
+                        "text_padding": {
+                          "unit": "px",
+                          "top": "16",
+                          "right": "32",
+                          "bottom": "16",
+                          "left": "32",
+                          "isLinked": false
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "button"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            },
+            {
+              "id": "d91afeae",
+              "elType": "section",
+              "settings": {
+                "structure": "30",
+                "gap": "no"
+              },
+              "elements": [
+                {
+                  "id": "1ec2f870",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 33,
+                    "_inline_size": 33
+                  },
+                  "elements": [
+                    {
+                      "id": "b7b401b6",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "8",
+                        "header_size": "h3",
+                        "title_color": "#8EA39E",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 28,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "700"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "b3cbc65b",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<span style=\"text-transform:uppercase;letter-spacing:0.5px;\">Técnicas</span>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 11,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.2,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "c9914479",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 33,
+                    "_inline_size": 33
+                  },
+                  "elements": [
+                    {
+                      "id": "84c8a12c",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "49+",
+                        "header_size": "h3",
+                        "title_color": "#8EA39E",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 28,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "700"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "55fd1c24",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<span style=\"text-transform:uppercase;letter-spacing:0.5px;\">Empresas</span>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 11,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.2,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "a2874507",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 33,
+                    "_inline_size": 33
+                  },
+                  "elements": [
+                    {
+                      "id": "1cd33526",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "100%",
+                        "header_size": "h3",
+                        "title_color": "#8EA39E",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 28,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "700"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "e7615bfe",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<span style=\"text-transform:uppercase;letter-spacing:0.5px;\">A medida</span>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 11,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.2,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "584d4e5a",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "114572aa",
+              "elType": "section",
+              "settings": {
+                "structure": "10"
+              },
+              "elements": [
+                {
+                  "id": "2a7305f6",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 100,
+                    "_inline_size": 100
+                  },
+                  "elements": [
+                    {
+                      "id": "af5064df",
+                      "elType": "widget",
+                      "settings": {
+                        "image": {
+                          "url": "https://regalosevalyn.cl/wp-content/uploads/2025/04/evalyn-regalos-personalizados-grabado-laser.webp",
+                          "id": "",
+                          "alt": "Grabado láser en productos corporativos",
+                          "source": "library"
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "12",
+                          "right": "12",
+                          "bottom": "12",
+                          "left": "12",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "image"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            },
+            {
+              "id": "90323a18",
+              "elType": "section",
+              "settings": {
+                "structure": "20",
+                "gap": "narrow"
+              },
+              "elements": [
+                {
+                  "id": "202c8354",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 50,
+                    "_inline_size": 50
+                  },
+                  "elements": [
+                    {
+                      "id": "315a99db",
+                      "elType": "widget",
+                      "settings": {
+                        "image": {
+                          "url": "https://regalosevalyn.cl/wp-content/uploads/2025/04/evalyn-regalos-personalizados-serigrafia.webp",
+                          "id": "",
+                          "alt": "Serigrafía corporativa",
+                          "source": "library"
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "12",
+                          "right": "12",
+                          "bottom": "12",
+                          "left": "12",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "image"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "c865f108",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 50,
+                    "_inline_size": 50
+                  },
+                  "elements": [
+                    {
+                      "id": "f17e8438",
+                      "elType": "widget",
+                      "settings": {
+                        "image": {
+                          "url": "https://regalosevalyn.cl/wp-content/uploads/2025/04/evalyn-regalos-personalizados-dtf.webp",
+                          "id": "",
+                          "alt": "Impresión DTF textil",
+                          "source": "library"
+                        },
+                        "image_size": "full",
+                        "align": "center",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "12",
+                          "right": "12",
+                          "bottom": "12",
+                          "left": "12",
+                          "isLinked": true
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "image"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "ac6e1ffe",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#F6F2EF",
+        "padding": {
+          "unit": "px",
+          "top": "40",
+          "right": "0",
+          "bottom": "40",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_border": "solid",
+        "border_width": {
+          "unit": "px",
+          "top": "1",
+          "right": "0",
+          "bottom": "1",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_color": "#DADFE3",
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        }
+      },
+      "elements": [
+        {
+          "id": "61ef8f89",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "52df312f",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"letter-spacing:1.5px;text-transform:uppercase;\">Empresas que confían en nuestra personalización</span>",
+                "text_color": "#4a5268",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_font_weight": "500",
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "6ce4beb9",
+              "elType": "widget",
+              "settings": {
+                "editor": "<div style=\"display:flex;flex-wrap:wrap;justify-content:center;gap:40px;font-size:17px;font-weight:700;letter-spacing:1px;color:#373E50;opacity:0.4;\"><span>SCHNEIDER</span><span>METROGAS</span><span>BROTHER</span><span>UNDURRAGA</span><span>DOLE</span><span>BCI</span><span>COPEC</span><span>SCOTIABANK</span></div>",
+                "text_color": "#4a5268",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "ed5f6b4e",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "20"
+      },
+      "elements": [
+        {
+          "id": "80dbb42a",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "d782ce23",
+              "elType": "widget",
+              "settings": {
+                "image": {
+                  "url": "https://regalosevalyn.cl/wp-content/uploads/2025/04/evalyn-regalos-personalizados-grabado-laser.webp",
+                  "id": "",
+                  "alt": "Aplicación de logo personalizado en productos corporativos",
+                  "source": "library"
+                },
+                "image_size": "full",
+                "align": "center",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                }
+              },
+              "elements": [],
+              "widgetType": "image"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "3af028bd",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "ef6cde29",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:1px;background:#8EA39E;color:#fff;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;\">Servicio estrella</span>",
+                "text_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "cd1d67da",
+              "elType": "widget",
+              "settings": {
+                "title": "Aplicación de Logo",
+                "header_size": "h2",
+                "title_color": "#373E50",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 32,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "1703c451",
+              "elType": "widget",
+              "settings": {
+                "editor": "Colocamos tu logo en cualquier producto que necesites, utilizando la técnica que mejor se adapte al material y acabado deseado. Cada aplicación es revisada para garantizar fidelidad al diseño original.",
+                "text_color": "#4a5268",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "768e0128",
+              "elType": "widget",
+              "settings": {
+                "icon_list": [
+                  {
+                    "_id": "76bb7c01",
+                    "text": "Grabado Láser",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "b26dbcdb",
+                    "text": "Serigrafía",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "4a51e932",
+                    "text": "DTF Textil",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "da65a2a1",
+                    "text": "DTF UV",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "da791e22",
+                    "text": "Sublimación",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "b40353c5",
+                    "text": "Bordado",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "852f9c97",
+                    "text": "Cama Plana",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "49c277a2",
+                    "text": "Impresión 360°",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  }
+                ],
+                "space_between": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                },
+                "icon_color": "#8EA39E",
+                "text_color": "#373E50",
+                "text_indent_typography": "custom",
+                "text_indent_font_family": "Inter",
+                "text_indent_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "text_indent_font_weight": "500",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_font_weight": "500",
+                "view": "traditional"
+              },
+              "elements": [],
+              "widgetType": "icon-list"
+            },
+            {
+              "id": "f33ee69d",
+              "elType": "widget",
+              "settings": {
+                "text": "Ver tabla comparativa de técnicas →",
+                "link": {
+                  "url": "#tabla-tecnicas",
+                  "is_external": "",
+                  "nofollow": "",
+                  "custom_attributes": ""
+                },
+                "align": "left",
+                "background_color": "#8EA39E",
+                "button_text_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "8",
+                  "right": "8",
+                  "bottom": "8",
+                  "left": "8",
+                  "isLinked": true
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "12",
+                  "right": "24",
+                  "bottom": "12",
+                  "left": "24",
+                  "isLinked": false
+                },
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "button"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "955e8a74",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#F6F2EF",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "20"
+      },
+      "elements": [
+        {
+          "id": "4f2958c1",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "b96222ae",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:1px;background:#8EA39E;color:#fff;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;\">Empaques premium</span>",
+                "text_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "c62c4645",
+              "elType": "widget",
+              "settings": {
+                "title": "Diseño de Packaging",
+                "header_size": "h2",
+                "title_color": "#373E50",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 32,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "f92a93e9",
+              "elType": "widget",
+              "settings": {
+                "editor": "La presentación es tan importante como el regalo. Diseñamos empaques personalizados que reflejan la identidad de tu marca desde el primer momento del unboxing.",
+                "text_color": "#4a5268",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "be80d0a4",
+              "elType": "widget",
+              "settings": {
+                "icon_list": [
+                  {
+                    "_id": "618ba365",
+                    "text": "Cajas Kraft",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "deef7512",
+                    "text": "Cajas Premium Imantadas",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "8f53de73",
+                    "text": "Bolsas de Algodón",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "d836f6f8",
+                    "text": "Bolsas Kraft",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "fc8cb4a3",
+                    "text": "Bolsas de Lujo",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "e9ae3923",
+                    "text": "Cunas para Productos",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  }
+                ],
+                "space_between": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                },
+                "icon_color": "#8EA39E",
+                "text_color": "#373E50",
+                "text_indent_typography": "custom",
+                "text_indent_font_family": "Inter",
+                "text_indent_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "text_indent_font_weight": "500",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_font_weight": "500",
+                "view": "traditional"
+              },
+              "elements": [],
+              "widgetType": "icon-list"
+            },
+            {
+              "id": "bb428b7c",
+              "elType": "widget",
+              "settings": {
+                "text": "Cotizar packaging →",
+                "link": {
+                  "url": "#cotizar",
+                  "is_external": "",
+                  "nofollow": "",
+                  "custom_attributes": ""
+                },
+                "align": "left",
+                "background_color": "#8EA39E",
+                "button_text_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "8",
+                  "right": "8",
+                  "bottom": "8",
+                  "left": "8",
+                  "isLinked": true
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "12",
+                  "right": "24",
+                  "bottom": "12",
+                  "left": "24",
+                  "isLinked": false
+                },
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "button"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "9e0d5c67",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "b8a85732",
+              "elType": "widget",
+              "settings": {
+                "image": {
+                  "url": "https://regalosevalyn.cl/wp-content/uploads/2025/04/evalyn-packaging-corporativo.webp",
+                  "id": "",
+                  "alt": "Diseño de packaging corporativo personalizado",
+                  "source": "library"
+                },
+                "image_size": "full",
+                "align": "center",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                }
+              },
+              "elements": [],
+              "widgetType": "image"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "4609b971",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "20"
+      },
+      "elements": [
+        {
+          "id": "8adc5c1e",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "fb152be1",
+              "elType": "widget",
+              "settings": {
+                "image": {
+                  "url": "https://regalosevalyn.cl/wp-content/uploads/2025/04/evalyn-graficas-corporativas.webp",
+                  "id": "",
+                  "alt": "Gráficas corporativas personalizadas",
+                  "source": "library"
+                },
+                "image_size": "full",
+                "align": "center",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "16",
+                  "bottom": "16",
+                  "left": "16",
+                  "isLinked": true
+                }
+              },
+              "elements": [],
+              "widgetType": "image"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "97304f53",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "middle"
+          },
+          "elements": [
+            {
+              "id": "32b2387e",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:1px;background:#8EA39E;color:#fff;padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;\">Diseño integral</span>",
+                "text_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "5702927b",
+              "elType": "widget",
+              "settings": {
+                "title": "Gráficas Corporativas",
+                "header_size": "h2",
+                "title_color": "#373E50",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 32,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "1454a8c6",
+              "elType": "widget",
+              "settings": {
+                "editor": "Desarrollamos piezas gráficas de principio a fin, asegurando coherencia visual con tu marca en cada material impreso que acompañe tus regalos.",
+                "text_color": "#4a5268",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "31166c36",
+              "elType": "widget",
+              "settings": {
+                "icon_list": [
+                  {
+                    "_id": "d83356a5",
+                    "text": "Tarjetas de Saludo",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "4f295471",
+                    "text": "Adhesivos con Logo",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "39f8f782",
+                    "text": "Cuadernos Corporativos",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "75728b8b",
+                    "text": "Calendarios",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "1ce1dc65",
+                    "text": "Papel para Envolver",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "14eb5703",
+                    "text": "Carpetas",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  }
+                ],
+                "space_between": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                },
+                "icon_color": "#8EA39E",
+                "text_color": "#373E50",
+                "text_indent_typography": "custom",
+                "text_indent_font_family": "Inter",
+                "text_indent_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "text_indent_font_weight": "500",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_font_weight": "500",
+                "view": "traditional"
+              },
+              "elements": [],
+              "widgetType": "icon-list"
+            },
+            {
+              "id": "0a26ef28",
+              "elType": "widget",
+              "settings": {
+                "text": "Cotizar gráficas →",
+                "link": {
+                  "url": "#cotizar",
+                  "is_external": "",
+                  "nofollow": "",
+                  "custom_attributes": ""
+                },
+                "align": "left",
+                "background_color": "#8EA39E",
+                "button_text_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "8",
+                  "right": "8",
+                  "bottom": "8",
+                  "left": "8",
+                  "isLinked": true
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "12",
+                  "right": "24",
+                  "bottom": "12",
+                  "left": "24",
+                  "isLinked": false
+                },
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "button"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "5f28c47e",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#373E50",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        }
+      },
+      "elements": [
+        {
+          "id": "d1283cb1",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "63ec6929",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:2px;color:#B0C0CD;font-weight:600;\">Guía de técnicas</span>",
+                "text_color": "#B0C0CD",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "ee8cf72c",
+              "elType": "widget",
+              "settings": {
+                "title": "Compara Nuestras Técnicas de Personalización",
+                "header_size": "h2",
+                "title_color": "#FFFFFF",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 36,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "d718c0f4",
+              "elType": "widget",
+              "settings": {
+                "editor": "Cada técnica tiene ventajas únicas según el material y tipo de diseño. Esta tabla te ayuda a elegir la ideal.",
+                "text_color": "#B0C0CD",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 16,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "d72a7156",
+              "elType": "widget",
+              "settings": {
+                "editor": "<div style=\"overflow-x:auto;border-radius:16px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);\"><table style=\"width:100%;border-collapse:collapse;min-width:700px;\"><thead><tr><th style=\"padding:16px 14px;text-align:left;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;background:rgba(142,163,158,0.2);\">Característica</th><th style=\"padding:16px 14px;text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;background:rgba(142,163,158,0.2);\">Grabado Láser</th><th style=\"padding:16px 14px;text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;background:rgba(142,163,158,0.2);\">Serigrafía</th><th style=\"padding:16px 14px;text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;background:rgba(142,163,158,0.2);\">DTF / UV</th><th style=\"padding:16px 14px;text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;background:rgba(142,163,158,0.2);\">Sublimación</th><th style=\"padding:16px 14px;text-align:center;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#fff;background:rgba(142,163,158,0.2);\">Bordado</th></tr></thead><tbody><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Metal / Acero</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Madera / Bambú</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Textiles / Tela</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Cerámica / Vidrio</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Plástico / Acrílico</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Cuero / Eco-cuero</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Full Color</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:rgba(255,255,255,0.25);\">—</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Hasta 4</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\"><span style=\"color:#8EA39E;font-size:18px;\">✓</span></td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Hasta 6</td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Durabilidad</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Permanente</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Alta</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Alta</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Alta</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Permanente</td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Acabado</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Elegante</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Mate/Brillante</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Fotográfico</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Integrado</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Premium</td></tr><tr style=\"border-bottom:1px solid rgba(255,255,255,0.06);\"><td style=\"padding:14px;text-align:left;font-weight:600;color:#fff;font-size:14px;\">Ideal para</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Botellas, termos</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Bolsas, textiles</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Todo material</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Tazas, mousepad</td><td style=\"padding:14px;text-align:center;font-size:13px;color:#B0C0CD;\">Gorras, poleras</td></tr></tbody></table></div><p style=\"text-align:center;margin-top:24px;font-size:13px;color:#B0C0CD;\">¿No sabes cuál elegir? <a href=\"#quiz\" style=\"color:#8EA39E;font-weight:600;\">Usa nuestro selector inteligente →</a></p>",
+                "text_color": "#B0C0CD",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "7575808f",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#F6F2EF",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        }
+      },
+      "elements": [
+        {
+          "id": "d2edd31f",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "348ad2d7",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:2px;color:#8EA39E;font-weight:600;\">Recomendador</span>",
+                "text_color": "#8EA39E",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "dbaa9e1a",
+              "elType": "widget",
+              "settings": {
+                "title": "¿Qué Técnica Necesitas?",
+                "header_size": "h2",
+                "title_color": "#373E50",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 36,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "aa12bb1d",
+              "elType": "widget",
+              "settings": {
+                "editor": "Cuéntanos tu material, colores y acabado deseado, y te recomendamos la técnica ideal para tu proyecto.",
+                "text_color": "#4a5268",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 16,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "1467827f",
+              "elType": "section",
+              "settings": {
+                "structure": "10"
+              },
+              "elements": [
+                {
+                  "id": "3bdc5ef8",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 100,
+                    "_inline_size": 100,
+                    "background_background": "classic",
+                    "background_color": "#FFFFFF",
+                    "padding": {
+                      "unit": "px",
+                      "top": "48",
+                      "right": "48",
+                      "bottom": "48",
+                      "left": "48",
+                      "isLinked": false
+                    },
+                    "border_radius": {
+                      "unit": "px",
+                      "top": "20",
+                      "right": "20",
+                      "bottom": "20",
+                      "left": "20",
+                      "isLinked": true
+                    }
+                  },
+                  "elements": [
+                    {
+                      "id": "cc3287b9",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<strong style=\"font-size:15px;color:#373E50;\">1. ¿En qué material necesitas personalizar?</strong>",
+                        "text_color": "#373E50",
+                        "align": "left",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "a4c8dec1",
+                      "elType": "section",
+                      "settings": {
+                        "structure": "60",
+                        "gap": "narrow"
+                      },
+                      "elements": [
+                        {
+                          "id": "7f02baa6",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 16,
+                            "_inline_size": 16
+                          },
+                          "elements": [
+                            {
+                              "id": "c329bf9e",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🔩</span> Metal / Acero</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "ad8fed8f",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 16,
+                            "_inline_size": 16
+                          },
+                          "elements": [
+                            {
+                              "id": "237fc3fe",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">👕</span> Textil / Tela</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "cc207385",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 16,
+                            "_inline_size": 16
+                          },
+                          "elements": [
+                            {
+                              "id": "a363c447",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🪵</span> Madera / Bambú</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "fa1ea16b",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 16,
+                            "_inline_size": 16
+                          },
+                          "elements": [
+                            {
+                              "id": "39d14db1",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">☕</span> Cerámica / Vidrio</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "c0dafbda",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 16,
+                            "_inline_size": 16
+                          },
+                          "elements": [
+                            {
+                              "id": "3a590f92",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">📦</span> Plástico / Acrílico</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "b8ee0f32",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 16,
+                            "_inline_size": 16
+                          },
+                          "elements": [
+                            {
+                              "id": "d32e0826",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">👜</span> Cuero / Eco-cuero</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        }
+                      ],
+                      "isInner": true
+                    },
+                    {
+                      "id": "77abbf20",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<strong style=\"font-size:15px;color:#373E50;\">2. ¿Cuántos colores tiene tu logo?</strong>",
+                        "text_color": "#373E50",
+                        "align": "left",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "9997913b",
+                      "elType": "section",
+                      "settings": {
+                        "structure": "40",
+                        "gap": "narrow"
+                      },
+                      "elements": [
+                        {
+                          "id": "f3ddbd82",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "457ef419",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">⚪</span> 1 color</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "f110bf17",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "c30720e6",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🔵</span> 2-3 colores</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "2b4d8533",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "99a741d5",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🌈</span> 4+ / Full color</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "325d664f",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "aca527e0",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">📸</span> Imagen / Foto</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        }
+                      ],
+                      "isInner": true
+                    },
+                    {
+                      "id": "6bbf1443",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<strong style=\"font-size:15px;color:#373E50;\">3. ¿Qué acabado prefieres?</strong>",
+                        "text_color": "#373E50",
+                        "align": "left",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "10aee340",
+                      "elType": "section",
+                      "settings": {
+                        "structure": "40",
+                        "gap": "narrow"
+                      },
+                      "elements": [
+                        {
+                          "id": "fbdacd48",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "22c79e55",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">✨</span> Elegante / Grabado</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "31d4d483",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "b5f0c488",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🎨</span> Colorido / Vibrante</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "549660b8",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "b8915011",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🧵</span> Con textura / Bordado</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        },
+                        {
+                          "id": "964587a6",
+                          "elType": "column",
+                          "settings": {
+                            "_column_size": 25,
+                            "_inline_size": 25
+                          },
+                          "elements": [
+                            {
+                              "id": "5931c0e0",
+                              "elType": "widget",
+                              "settings": {
+                                "editor": "<div style=\"padding:16px;border:2px solid #DADFE3;border-radius:10px;text-align:center;font-size:14px;font-weight:500;color:#373E50;background:#fff;\"><span style=\"font-size:24px;display:block;margin-bottom:6px;\">🤷</span> No estoy seguro</div>",
+                                "text_color": "#4a5268",
+                                "align": "center",
+                                "typography_typography": "custom",
+                                "typography_font_family": "Inter",
+                                "typography_font_size": {
+                                  "unit": "px",
+                                  "size": 15,
+                                  "sizes": []
+                                },
+                                "typography_line_height": {
+                                  "unit": "em",
+                                  "size": 1.4,
+                                  "sizes": []
+                                }
+                              },
+                              "elements": [],
+                              "widgetType": "text-editor"
+                            }
+                          ],
+                          "isInner": false
+                        }
+                      ],
+                      "isInner": true
+                    },
+                    {
+                      "id": "7e50f166",
+                      "elType": "widget",
+                      "settings": {
+                        "text": "Cotizar por WhatsApp y recibir recomendación",
+                        "link": {
+                          "url": "https://wa.me/56987850487?text=Hola%2C%20me%20interesa%20cotizar%20personalizaci%C3%B3n%20y%20que%20me%20recomienden%20una%20t%C3%A9cnica",
+                          "is_external": "on",
+                          "nofollow": "",
+                          "custom_attributes": ""
+                        },
+                        "align": "center",
+                        "background_color": "#8EA39E",
+                        "button_text_color": "#FFFFFF",
+                        "border_radius": {
+                          "unit": "px",
+                          "top": "8",
+                          "right": "8",
+                          "bottom": "8",
+                          "left": "8",
+                          "isLinked": true
+                        },
+                        "text_padding": {
+                          "unit": "px",
+                          "top": "16",
+                          "right": "32",
+                          "bottom": "16",
+                          "left": "32",
+                          "isLinked": false
+                        },
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "button"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "6c6c4c62",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#FFFFFF",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "40"
+      },
+      "elements": [
+        {
+          "id": "97463c0d",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "a48fabf4",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:2px;color:#8EA39E;font-weight:600;\">Cómo trabajamos</span>",
+                "text_color": "#8EA39E",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "3aaa038e",
+              "elType": "widget",
+              "settings": {
+                "title": "Proceso de Personalización",
+                "header_size": "h2",
+                "title_color": "#373E50",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 36,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "753422ea",
+              "elType": "widget",
+              "settings": {
+                "editor": "Desde tu idea hasta el producto personalizado, te acompañamos en cada paso.",
+                "text_color": "#4a5268",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 16,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "c75f8072",
+              "elType": "section",
+              "settings": {
+                "structure": "40",
+                "gap": "default"
+              },
+              "elements": [
+                {
+                  "id": "543d6645",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 25,
+                    "_inline_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "d512abf1",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<div style=\"width:52px;height:52px;border-radius:50%;background:#8EA39E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin:0 auto 16px;\">1</div>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "029e8d6b",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "Cotización",
+                        "header_size": "h3",
+                        "title_color": "#373E50",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 16,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "dfb8b637",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "Cuéntanos qué necesitas. Te enviamos opciones y un fotomontaje gratuito con tu logo.",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 14,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.6,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "fe40cf47",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 25,
+                    "_inline_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "a46bc4f5",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<div style=\"width:52px;height:52px;border-radius:50%;background:#8EA39E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin:0 auto 16px;\">2</div>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "59df90c0",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "Propuesta Creativa",
+                        "header_size": "h3",
+                        "title_color": "#373E50",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 16,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "767bb0f7",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "Diseñamos la personalización ideal según tu marca, material y presupuesto.",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 14,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.6,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "e6d6dcce",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 25,
+                    "_inline_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "4ad4a8d3",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<div style=\"width:52px;height:52px;border-radius:50%;background:#8EA39E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin:0 auto 16px;\">3</div>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "0e1a80e3",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "Validación",
+                        "header_size": "h3",
+                        "title_color": "#373E50",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 16,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "462fa142",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "Revisas y apruebas el diseño. Realizamos ajustes sin costo hasta que quede perfecto.",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 14,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.6,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                },
+                {
+                  "id": "fda273ed",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 25,
+                    "_inline_size": 25
+                  },
+                  "elements": [
+                    {
+                      "id": "c213d101",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "<div style=\"width:52px;height:52px;border-radius:50%;background:#8EA39E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;margin:0 auto 16px;\">4</div>",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 15,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.7,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    },
+                    {
+                      "id": "2f65c8b4",
+                      "elType": "widget",
+                      "settings": {
+                        "title": "Producción y Entrega",
+                        "header_size": "h3",
+                        "title_color": "#373E50",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 16,
+                          "sizes": []
+                        },
+                        "typography_font_weight": "600"
+                      },
+                      "elements": [],
+                      "widgetType": "heading"
+                    },
+                    {
+                      "id": "184afe4e",
+                      "elType": "widget",
+                      "settings": {
+                        "editor": "Producimos y despachamos a todo Chile, directo a tus oficinas o al hogar de cada colaborador.",
+                        "text_color": "#4a5268",
+                        "align": "center",
+                        "typography_typography": "custom",
+                        "typography_font_family": "Inter",
+                        "typography_font_size": {
+                          "unit": "px",
+                          "size": 14,
+                          "sizes": []
+                        },
+                        "typography_line_height": {
+                          "unit": "em",
+                          "size": 1.6,
+                          "sizes": []
+                        }
+                      },
+                      "elements": [],
+                      "widgetType": "text-editor"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "0045af0c",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#F6F2EF",
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        }
+      },
+      "elements": [
+        {
+          "id": "8ee810df",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "0335bc56",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"text-transform:uppercase;letter-spacing:2px;color:#8EA39E;font-weight:600;\">Preguntas Frecuentes</span>",
+                "text_color": "#8EA39E",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 12,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "ddf978e0",
+              "elType": "widget",
+              "settings": {
+                "title": "Todo Sobre Personalización",
+                "header_size": "h2",
+                "title_color": "#373E50",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 36,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "6d4ff595",
+              "elType": "widget",
+              "settings": {
+                "editor": "Resolvemos las dudas más comunes sobre nuestras técnicas y servicios.",
+                "text_color": "#4a5268",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 16,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "ab2daeba",
+              "elType": "section",
+              "settings": {
+                "structure": "10"
+              },
+              "elements": [
+                {
+                  "id": "c254336b",
+                  "elType": "column",
+                  "settings": {
+                    "_column_size": 100,
+                    "_inline_size": 100
+                  },
+                  "elements": [
+                    {
+                      "id": "2ed7e777",
+                      "elType": "widget",
+                      "settings": {
+                        "tabs": [
+                          {
+                            "_id": "1661141d",
+                            "tab_title": "¿Qué técnica de personalización es mejor para mi producto?",
+                            "tab_content": "<p>Depende del material y del acabado que busques. Para metales como botellas y termos, el grabado láser ofrece un acabado elegante y permanente. Para textiles, la serigrafía o el DTF son ideales. La sublimación funciona perfecto en tazas y mousepads. Puedes usar nuestro selector inteligente en esta página o escribirnos por WhatsApp y te asesoramos sin compromiso.</p>"
+                          },
+                          {
+                            "_id": "fef507db",
+                            "tab_title": "¿Cuál es la cantidad mínima de productos para personalizar?",
+                            "tab_content": "<p>Trabajamos desde 10 unidades en la mayoría de nuestros productos. Para algunas técnicas como bordado o serigrafía, el mínimo puede variar. Contáctanos con tu proyecto y te daremos la cantidad mínima exacta según el producto y técnica elegidos.</p>"
+                          },
+                          {
+                            "_id": "9dc2e52d",
+                            "tab_title": "¿Qué formato debe tener mi logo para la personalización?",
+                            "tab_content": "<p>Lo ideal es un archivo vectorial (AI, EPS, SVG o PDF vectorizado) con fondo transparente. Si solo tienes un PNG en alta resolución (mínimo 300 DPI), también podemos trabajar con él. Si no tienes el logo en formato adecuado, nuestro equipo puede ayudarte a vectorizarlo.</p>"
+                          },
+                          {
+                            "_id": "0e48c351",
+                            "tab_title": "¿Cuánto demora el proceso de personalización?",
+                            "tab_content": "<p>Una vez aprobado el diseño, la producción toma entre 5 y 10 días hábiles dependiendo de la cantidad y técnica. Para pedidos urgentes, ofrecemos opciones de producción acelerada. El despacho se coordina según tu ubicación — enviamos a todo Chile.</p>"
+                          },
+                          {
+                            "_id": "be4f5e6a",
+                            "tab_title": "¿Puedo ver cómo quedará mi logo antes de producir?",
+                            "tab_content": "<p>¡Sí! Ofrecemos un fotomontaje digital gratuito con cada cotización. Verás exactamente cómo lucirá tu logo en el producto elegido antes de tomar cualquier decisión. Puedes solicitar ajustes sin costo hasta que estés 100% conforme.</p>"
+                          },
+                          {
+                            "_id": "863f3b63",
+                            "tab_title": "¿Cuál es la diferencia entre DTF Textil y DTF UV?",
+                            "tab_content": "<p>El DTF Textil es una técnica de impresión por transferencia diseñada específicamente para telas y textiles. El DTF UV, en cambio, utiliza tinta curada con luz ultravioleta y funciona en superficies rígidas como plástico, metal, madera y vidrio. Ambos permiten impresión full color con excelente detalle.</p>"
+                          },
+                          {
+                            "_id": "4fe0792e",
+                            "tab_title": "¿Ofrecen diseño de packaging personalizado?",
+                            "tab_content": "<p>Sí, diseñamos empaques completos con tu marca: cajas kraft, cajas premium imantadas, bolsas de algodón, bolsas de lujo, y cunas interiores para cada producto. Cada empaque se diseña para que la experiencia de unboxing refleje la identidad de tu empresa.</p>"
+                          },
+                          {
+                            "_id": "9a136730",
+                            "tab_title": "¿La personalización tiene costo adicional?",
+                            "tab_content": "<p>El costo de personalización depende de la técnica, cantidad de colores y número de unidades. En muchos de nuestros productos, la personalización con 1 color ya está incluida en el precio base. Te entregamos un presupuesto detallado y transparente con cada cotización, sin sorpresas.</p>"
+                          }
+                        ],
+                        "title_color": "#373E50",
+                        "tab_active_color": "#8EA39E",
+                        "content_color": "#4a5268"
+                      },
+                      "elements": [],
+                      "widgetType": "accordion"
+                    }
+                  ],
+                  "isInner": false
+                }
+              ],
+              "isInner": true
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "fe146435",
+      "elType": "section",
+      "settings": {
+        "background_background": "gradient",
+        "background_color": "#373E50",
+        "background_color_b": "#4a5268",
+        "background_gradient_angle": {
+          "unit": "deg",
+          "size": 135,
+          "sizes": []
+        },
+        "padding": {
+          "unit": "px",
+          "top": "80",
+          "right": "0",
+          "bottom": "80",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "20"
+      },
+      "elements": [
+        {
+          "id": "56d3aa03",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "content_vertical_alignment": "top"
+          },
+          "elements": [
+            {
+              "id": "590031d9",
+              "elType": "widget",
+              "settings": {
+                "title": "Cotiza Tu Personalización",
+                "header_size": "h2",
+                "title_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 36,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "8f027d58",
+              "elType": "widget",
+              "settings": {
+                "editor": "Cuéntanos tu proyecto y recibe una propuesta con fotomontaje gratuito en menos de 24 horas.",
+                "text_color": "#B0C0CD",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 16,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "f9048b5b",
+              "elType": "widget",
+              "settings": {
+                "icon_list": [
+                  {
+                    "_id": "d46d259f",
+                    "text": "Fotomontaje digital gratuito",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "865a3518",
+                    "text": "8 técnicas de personalización disponibles",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "a454bcf7",
+                    "text": "Ajustes ilimitados antes de producir",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "bf33cbcb",
+                    "text": "Despacho a todo Chile",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  },
+                  {
+                    "_id": "76910182",
+                    "text": "Desde 10 unidades",
+                    "selected_icon": {
+                      "value": "fas fa-check",
+                      "library": "fa-solid"
+                    }
+                  }
+                ],
+                "space_between": {
+                  "unit": "px",
+                  "size": 10,
+                  "sizes": []
+                },
+                "icon_color": "#8EA39E",
+                "text_color": "#B0C0CD",
+                "text_indent_typography": "custom",
+                "text_indent_font_family": "Inter",
+                "text_indent_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "text_indent_font_weight": "500",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_font_weight": "500"
+              },
+              "elements": [],
+              "widgetType": "icon-list"
+            },
+            {
+              "id": "85325f40",
+              "elType": "widget",
+              "settings": {
+                "text": "Cotizar por WhatsApp",
+                "link": {
+                  "url": "https://wa.me/56987850487?text=Hola%2C%20quiero%20cotizar%20personalizaci%C3%B3n%20corporativa",
+                  "is_external": "on",
+                  "nofollow": "",
+                  "custom_attributes": ""
+                },
+                "align": "left",
+                "background_color": "#25d366",
+                "button_text_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "8",
+                  "right": "8",
+                  "bottom": "8",
+                  "left": "8",
+                  "isLinked": true
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "32",
+                  "bottom": "16",
+                  "left": "32",
+                  "isLinked": false
+                },
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "button"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "1359b1a4",
+          "elType": "column",
+          "settings": {
+            "_column_size": 50,
+            "_inline_size": 50,
+            "background_background": "classic",
+            "background_color": "#FFFFFF",
+            "padding": {
+              "unit": "px",
+              "top": "36",
+              "right": "36",
+              "bottom": "36",
+              "left": "36",
+              "isLinked": false
+            },
+            "border_radius": {
+              "unit": "px",
+              "top": "16",
+              "right": "16",
+              "bottom": "16",
+              "left": "16",
+              "isLinked": true
+            }
+          },
+          "elements": [
+            {
+              "id": "cb9a596e",
+              "elType": "widget",
+              "settings": {
+                "title": "Solicita tu Cotización",
+                "header_size": "h3",
+                "title_color": "#373E50",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Playfair Display",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 22,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "22480739",
+              "elType": "widget",
+              "settings": {
+                "editor": "Respuesta en menos de 24 horas hábiles",
+                "text_color": "#4a5268",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            },
+            {
+              "id": "beb321f2",
+              "elType": "widget",
+              "settings": {
+                "form_name": "Cotización Personalización",
+                "form_fields": [
+                  {
+                    "_id": "3b47ae7c",
+                    "custom_id": "name",
+                    "field_label": "Nombre",
+                    "field_type": "text",
+                    "placeholder": "Tu nombre completo",
+                    "width": "50",
+                    "required": "true"
+                  },
+                  {
+                    "_id": "779f66d9",
+                    "custom_id": "company",
+                    "field_label": "Empresa",
+                    "field_type": "text",
+                    "placeholder": "Nombre de tu empresa",
+                    "width": "50",
+                    "required": ""
+                  },
+                  {
+                    "_id": "280c7468",
+                    "custom_id": "email",
+                    "field_label": "Email",
+                    "field_type": "email",
+                    "placeholder": "tu@empresa.cl",
+                    "width": "50",
+                    "required": "true"
+                  },
+                  {
+                    "_id": "e6c1f7c7",
+                    "custom_id": "phone",
+                    "field_label": "Teléfono",
+                    "field_type": "tel",
+                    "placeholder": "+56 9 XXXX XXXX",
+                    "width": "50",
+                    "required": ""
+                  },
+                  {
+                    "_id": "d06810eb",
+                    "custom_id": "technique",
+                    "field_label": "Técnica de interés",
+                    "field_type": "select",
+                    "placeholder": "",
+                    "width": "100",
+                    "required": "",
+                    "field_options": "Grabado Láser\nSerigrafía\nDTF Textil\nDTF UV\nSublimación\nBordado\nCama Plana\nImpresión 360°\nPackaging Personalizado\nGráficas Corporativas\nNo estoy seguro — Asesórenme"
+                  },
+                  {
+                    "_id": "dd4bc199",
+                    "custom_id": "qty",
+                    "field_label": "Cantidad estimada",
+                    "field_type": "text",
+                    "placeholder": "Ej: 50 unidades",
+                    "width": "50",
+                    "required": ""
+                  },
+                  {
+                    "_id": "fdd7bb07",
+                    "custom_id": "product",
+                    "field_label": "Producto(s) a personalizar",
+                    "field_type": "text",
+                    "placeholder": "Ej: botellas, tazas, bolsos",
+                    "width": "50",
+                    "required": ""
+                  },
+                  {
+                    "_id": "ce5073a2",
+                    "custom_id": "details",
+                    "field_label": "Detalles adicionales",
+                    "field_type": "textarea",
+                    "placeholder": "Cuéntanos más sobre tu proyecto: colores, fechas, requerimientos especiales...",
+                    "width": "100",
+                    "required": ""
+                  }
+                ],
+                "button_text": "Enviar Cotización →",
+                "button_size": "md",
+                "button_background_color": "#373E50",
+                "email_to": "contacto@regalosevalyn.cl",
+                "email_subject": "Nueva cotización de personalización",
+                "email_from_name": "Web Evalyn"
+              },
+              "elements": [],
+              "widgetType": "form"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "1bd38ca4",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#373E50",
+        "padding": {
+          "unit": "px",
+          "top": "60",
+          "right": "0",
+          "bottom": "30",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        },
+        "structure": "41",
+        "border_border": "solid",
+        "border_width": {
+          "unit": "px",
+          "top": "4",
+          "right": "0",
+          "bottom": "0",
+          "left": "0",
+          "isLinked": false
+        },
+        "border_color": "#8EA39E"
+      },
+      "elements": [
+        {
+          "id": "bbef3daf",
+          "elType": "column",
+          "settings": {
+            "_column_size": 40,
+            "_inline_size": 40
+          },
+          "elements": [
+            {
+              "id": "9e842bd5",
+              "elType": "widget",
+              "settings": {
+                "image": {
+                  "url": "https://regalosevalyn.cl/wp-content/uploads/2024/09/cropped-evalyn-regalos-corporativos.png",
+                  "id": "",
+                  "alt": "Evalyn Regalos Corporativos",
+                  "source": "library"
+                },
+                "image_size": "full",
+                "align": "left",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "0",
+                  "right": "0",
+                  "bottom": "0",
+                  "left": "0",
+                  "isLinked": true
+                },
+                "width": {
+                  "unit": "px",
+                  "size": 150,
+                  "sizes": []
+                },
+                "css_filters_css_filters": "custom",
+                "css_filters_brightness": {
+                  "unit": "px",
+                  "size": 1000,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "image"
+            },
+            {
+              "id": "2de491a1",
+              "elType": "widget",
+              "settings": {
+                "editor": "Diseñamos, personalizamos y despachamos regalos corporativos a todo Chile. Tu marca en cada detalle.",
+                "text_color": "#B0C0CD",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "b5fe6254",
+          "elType": "column",
+          "settings": {
+            "_column_size": 20,
+            "_inline_size": 20
+          },
+          "elements": [
+            {
+              "id": "a63b3e5a",
+              "elType": "widget",
+              "settings": {
+                "title": "<span style=\"letter-spacing:1.5px;text-transform:uppercase;\">Servicios</span>",
+                "header_size": "h4",
+                "title_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "a0224803",
+              "elType": "widget",
+              "settings": {
+                "editor": "<ul style=\"list-style:none;padding:0;margin:0;\"><li style=\"margin-bottom:10px;\"><a href=\"https://regalosevalyn.cl/tienda/\" style=\"color:#B0C0CD;font-size:14px;\">Catálogo</a></li><li style=\"margin-bottom:10px;\"><a href=\"https://regalosevalyn.cl/kit-bienvenida-corporativo/\" style=\"color:#B0C0CD;font-size:14px;\">Kit de Bienvenida</a></li><li style=\"margin-bottom:10px;\"><a href=\"#\" style=\"color:#B0C0CD;font-size:14px;\">Personalización</a></li><li style=\"margin-bottom:10px;\"><a href=\"https://regalosevalyn.cl/formas-de-pago/\" style=\"color:#B0C0CD;font-size:14px;\">Formas de Pago</a></li></ul>",
+                "text_color": "#B0C0CD",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "0044770d",
+          "elType": "column",
+          "settings": {
+            "_column_size": 20,
+            "_inline_size": 20
+          },
+          "elements": [
+            {
+              "id": "640f365f",
+              "elType": "widget",
+              "settings": {
+                "title": "<span style=\"letter-spacing:1.5px;text-transform:uppercase;\">Empresa</span>",
+                "header_size": "h4",
+                "title_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "8e5279cb",
+              "elType": "widget",
+              "settings": {
+                "editor": "<ul style=\"list-style:none;padding:0;margin:0;\"><li style=\"margin-bottom:10px;\"><a href=\"https://regalosevalyn.cl/nosotros/\" style=\"color:#B0C0CD;font-size:14px;\">Nosotros</a></li><li style=\"margin-bottom:10px;\"><a href=\"https://regalosevalyn.cl/preguntas-frecuentes/\" style=\"color:#B0C0CD;font-size:14px;\">FAQ's</a></li><li style=\"margin-bottom:10px;\"><a href=\"https://regalosevalyn.cl/contacto/\" style=\"color:#B0C0CD;font-size:14px;\">Contacto</a></li></ul>",
+                "text_color": "#B0C0CD",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        },
+        {
+          "id": "b8744511",
+          "elType": "column",
+          "settings": {
+            "_column_size": 20,
+            "_inline_size": 20
+          },
+          "elements": [
+            {
+              "id": "f1249ecc",
+              "elType": "widget",
+              "settings": {
+                "title": "<span style=\"letter-spacing:1.5px;text-transform:uppercase;\">Contacto</span>",
+                "header_size": "h4",
+                "title_color": "#FFFFFF",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_font_weight": "600"
+              },
+              "elements": [],
+              "widgetType": "heading"
+            },
+            {
+              "id": "3bc3daf0",
+              "elType": "widget",
+              "settings": {
+                "editor": "<div style=\"font-size:14px;color:#B0C0CD;line-height:2;\">📍 Santiago, Chile<br>📞 <a href=\"tel:+56987850487\" style=\"color:#B0C0CD;\">+56 9 8785 0487</a><br>✉️ <a href=\"mailto:contacto@regalosevalyn.cl\" style=\"color:#B0C0CD;\">contacto@regalosevalyn.cl</a><br>🕐 Lun-Vie: 9:00 — 18:00 hrs</div>",
+                "text_color": "#B0C0CD",
+                "align": "left",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 14,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "4e911b48",
+      "elType": "section",
+      "settings": {
+        "background_background": "classic",
+        "background_color": "#373E50",
+        "padding": {
+          "unit": "px",
+          "top": "20",
+          "right": "0",
+          "bottom": "20",
+          "left": "0",
+          "isLinked": false
+        },
+        "content_width": {
+          "unit": "px",
+          "size": 1200,
+          "sizes": []
+        }
+      },
+      "elements": [
+        {
+          "id": "666e0ffc",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "ec878d15",
+              "elType": "widget",
+              "settings": {
+                "editor": "<span style=\"opacity:0.6;\">&copy; 2026 Regalos Evalyn. Todos los derechos reservados.</span>",
+                "text_color": "#B0C0CD",
+                "align": "center",
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 13,
+                  "sizes": []
+                },
+                "typography_line_height": {
+                  "unit": "em",
+                  "size": 1.7,
+                  "sizes": []
+                }
+              },
+              "elements": [],
+              "widgetType": "text-editor"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    },
+    {
+      "id": "b2b3bd77",
+      "elType": "section",
+      "settings": {
+        "_element_id": "wa-float-wrap"
+      },
+      "elements": [
+        {
+          "id": "735d337d",
+          "elType": "column",
+          "settings": {
+            "_column_size": 100,
+            "_inline_size": 100
+          },
+          "elements": [
+            {
+              "id": "1ae8aad6",
+              "elType": "widget",
+              "settings": {
+                "text": "WhatsApp",
+                "link": {
+                  "url": "https://wa.me/56987850487?text=Hola%2C%20quiero%20cotizar%20personalizaci%C3%B3n%20de%20productos%20corporativos",
+                  "is_external": "on",
+                  "nofollow": "",
+                  "custom_attributes": ""
+                },
+                "align": "center",
+                "background_color": "#25d366",
+                "button_text_color": "#FFFFFF",
+                "border_radius": {
+                  "unit": "px",
+                  "top": "30",
+                  "right": "30",
+                  "bottom": "30",
+                  "left": "30",
+                  "isLinked": true
+                },
+                "text_padding": {
+                  "unit": "px",
+                  "top": "16",
+                  "right": "32",
+                  "bottom": "16",
+                  "left": "32",
+                  "isLinked": false
+                },
+                "typography_typography": "custom",
+                "typography_font_family": "Inter",
+                "typography_font_size": {
+                  "unit": "px",
+                  "size": 15,
+                  "sizes": []
+                },
+                "typography_font_weight": "600",
+                "selected_icon": {
+                  "value": "fab fa-whatsapp",
+                  "library": "fa-brands"
+                },
+                "icon_align": "left",
+                "_position": "fixed",
+                "_offset_orientation_h": "end",
+                "_offset_x_end": {
+                  "unit": "px",
+                  "size": 24,
+                  "sizes": []
+                },
+                "_offset_orientation_v": "end",
+                "_offset_y_end": {
+                  "unit": "px",
+                  "size": 24,
+                  "sizes": []
+                },
+                "_z_index": 99
+              },
+              "elements": [],
+              "widgetType": "button"
+            }
+          ],
+          "isInner": false
+        }
+      ],
+      "isInner": false
+    }
+  ],
+  "page_settings": {
+    "custom_css": "",
+    "background_background": "classic",
+    "background_color": "#FFFFFF"
+  },
+  "version": "0.4",
+  "title": "Personalización Corporativa | Evalyn",
+  "type": "page"
+}
