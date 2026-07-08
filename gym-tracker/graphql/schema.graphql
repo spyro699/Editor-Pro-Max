@@ -1,0 +1,278 @@
+# IronFlow — Esquema GraphQL
+# GraphQL se usa para LECTURAS COMPUESTAS (dashboard, estadísticas, perfiles):
+# una query trae lo que REST necesitaría en 6-8 round-trips.
+# Las mutaciones de escritura viven en REST (idempotencia + sync offline).
+
+scalar DateTime
+scalar Date
+scalar JSON
+
+# ─────────────── Queries ───────────────
+
+type Query {
+  "Todo el dashboard en una sola query"
+  dashboard: Dashboard!
+
+  me: User!
+
+  exercises(filter: ExerciseFilter, search: String, first: Int = 50, after: String): ExerciseConnection!
+  exercise(id: ID!): Exercise
+
+  routines(includeArchived: Boolean = false): [Routine!]!
+  routine(id: ID!): Routine
+
+  workoutHistory(from: Date, to: Date, first: Int = 20, after: String): WorkoutConnection!
+  workout(id: ID!): WorkoutSession
+
+  "Serie temporal para gráficos de progreso"
+  progressSeries(metric: ProgressMetric!, period: Period!, exerciseId: ID): [TimePoint!]!
+
+  "Comparativas semana/mes/año"
+  progressComparison(metric: ProgressMetric!, period: Period!): Comparison!
+
+  calendar(month: String!): CalendarMonth!
+  statistics: Statistics!
+  achievements: [AchievementStatus!]!
+  goals(active: Boolean = true): [Goal!]!
+  nutritionDay(date: Date!): NutritionDay!
+  aiInsights: [AiInsight!]!
+}
+
+type Subscription {
+  "Sets registrados en vivo (multi-dispositivo: teléfono + reloj + web)"
+  setLogged(sessionId: ID!): SetLog!
+  achievementUnlocked: AchievementStatus!
+  restTimer(sessionId: ID!): RestTimerState!
+}
+
+# ─────────────── Dashboard ───────────────
+
+type Dashboard {
+  greetingName: String!
+  todaySummary: TodaySummary!
+  nextWorkout: NextWorkout
+  bodyWeight: MetricSnapshot
+  calories: CaloriesSnapshot!
+  streak: Streak!
+  weeklyTime: DurationStat!
+  weeklyVolume: VolumeStat!
+  pendingGoals: [Goal!]!
+}
+
+type TodaySummary {
+  hasWorkedOut: Boolean!
+  sessionsCount: Int!
+  volumeKg: Float!
+  activeSession: WorkoutSession
+}
+
+type NextWorkout {
+  routine: Routine!
+  estimatedMinutes: Int!
+  lastPerformedAt: DateTime
+}
+
+type MetricSnapshot { value: Float!, unit: String!, delta: Float, deltaPeriod: Period }
+type CaloriesSnapshot { consumed: Int!, target: Int!, proteinG: Float!, carbsG: Float!, fatG: Float!, waterMl: Int!, waterTargetMl: Int! }
+type Streak { current: Int!, longest: Int!, freezesAvailable: Int! }
+type DurationStat { seconds: Int!, deltaPct: Float }
+type VolumeStat { totalKg: Float!, deltaPct: Float, byMuscle: JSON! }
+
+# ─────────────── Ejercicios ───────────────
+
+enum Difficulty { BEGINNER INTERMEDIATE ADVANCED }
+enum ExerciseType { COMPOUND ISOLATION CARDIO MOBILITY PLYOMETRIC }
+
+input ExerciseFilter {
+  muscle: String
+  equipment: String
+  difficulty: Difficulty
+  type: ExerciseType
+  sortByPopularity: Boolean = true
+}
+
+type Exercise {
+  id: ID!
+  slug: String!
+  name: String!
+  primaryMuscles: [String!]!
+  secondaryMuscles: [String!]!
+  equipment: String!
+  difficulty: Difficulty!
+  type: ExerciseType!
+  instructions: [String!]!
+  commonMistakes: [String!]!
+  tips: [String!]!
+  gifUrl: String
+  videoUrl: String
+  "Historial personal embebido — pantalla de detalle en 1 query"
+  personalBest(kind: PrKind = E1RM): PersonalRecord
+  lastPerformed: [SetLog!]!
+  strengthTrend(period: Period = MONTH): [TimePoint!]!
+}
+
+type ExerciseConnection { edges: [Exercise!]!, pageInfo: PageInfo! }
+type PageInfo { endCursor: String, hasNextPage: Boolean! }
+
+# ─────────────── Rutinas ───────────────
+
+enum GroupType { SUPERSET DROPSET GIANT_SET CIRCUIT }
+enum SetType { NORMAL WARMUP DROP FAILURE AMRAP }
+
+type Routine {
+  id: ID!
+  name: String!
+  description: String
+  isTemplate: Boolean!
+  isArchived: Boolean!
+  shareCode: String
+  exercises: [RoutineExercise!]!
+  estimatedMinutes: Int!
+  lastPerformedAt: DateTime
+  timesPerformed: Int!
+}
+
+type RoutineExercise {
+  id: ID!
+  exercise: Exercise!
+  position: Int!
+  groupId: ID
+  groupType: GroupType
+  restSeconds: Int!
+  notes: String
+  sets: [SetTemplate!]!
+}
+
+type SetTemplate {
+  setNumber: Int!
+  setType: SetType!
+  targetWeightKg: Float
+  targetRepsMin: Int
+  targetRepsMax: Int
+  targetRpe: Float
+  targetRir: Int
+  tempo: String
+}
+
+# ─────────────── Entrenamientos ───────────────
+
+type WorkoutSession {
+  id: ID!
+  name: String!
+  status: String!
+  startedAt: DateTime!
+  finishedAt: DateTime
+  durationSec: Int
+  totalVolumeKg: Float
+  totalSets: Int
+  exercises: [SessionExercise!]!
+  personalRecords: [PersonalRecord!]!
+}
+
+type SessionExercise {
+  id: ID!
+  exercise: Exercise!
+  position: Int!
+  groupType: GroupType
+  sets: [SetLog!]!
+}
+
+type SetLog {
+  id: ID!
+  setNumber: Int!
+  setType: SetType!
+  weightKg: Float!
+  reps: Int!
+  rpe: Float
+  rir: Int
+  tempo: String
+  restSeconds: Int
+  velocityMs: Float
+  isPersonalRecord: Boolean!
+  performedAt: DateTime!
+}
+
+type WorkoutConnection { edges: [WorkoutSession!]!, pageInfo: PageInfo! }
+
+enum PrKind { WEIGHT REPS VOLUME E1RM DURATION }
+type PersonalRecord { kind: PrKind!, value: Float!, exercise: Exercise!, achievedAt: DateTime! }
+type RestTimerState { endsAt: DateTime, paused: Boolean!, remainingSec: Int! }
+
+# ─────────────── Progreso y estadísticas ───────────────
+
+enum ProgressMetric { BODY_WEIGHT BODY_FAT MUSCLE_MASS BMI MEASUREMENTS WEEKLY_VOLUME STRENGTH_E1RM FREQUENCY }
+enum Period { WEEK MONTH YEAR }
+
+type TimePoint { date: Date!, value: Float!, label: String }
+type Comparison { current: Float!, previous: Float!, deltaPct: Float!, series: [TimePoint!]! }
+
+type CalendarMonth {
+  month: String!
+  days: [CalendarDay!]!
+  workoutsCompleted: Int!
+  daysMissed: Int!
+  streak: Streak!
+}
+type CalendarDay { date: Date!, status: CalendarDayStatus!, session: WorkoutSession }
+enum CalendarDayStatus { TRAINED PLANNED MISSED REST }
+
+type Statistics {
+  totalWorkouts: Int!
+  totalVolumeKg: Float!
+  totalRecords: Int!
+  favoriteExercise: Exercise
+  mostTrainedMuscle: String
+  totalHours: Float!
+  estimatedCalories: Int!
+  averageBodyWeightKg: Float
+}
+
+type Goal {
+  id: ID!
+  type: String!
+  title: String!
+  targetValue: Float
+  currentValue: Float
+  unit: String
+  progressPct: Float!
+  deadline: DateTime
+  completedAt: DateTime
+}
+
+type AchievementStatus {
+  slug: String!
+  name: String!
+  description: String!
+  icon: String!
+  tier: String!
+  unlockedAt: DateTime
+  progressPct: Float!
+}
+
+type NutritionDay {
+  date: Date!
+  totals: CaloriesSnapshot!
+  meals: [Meal!]!
+}
+type Meal { mealType: String!, entries: [MealEntry!]!, kcal: Float! }
+type MealEntry { name: String!, grams: Float!, kcal: Float!, proteinG: Float!, carbsG: Float!, fatG: Float! }
+
+type AiInsight {
+  kind: AiInsightKind!
+  title: String!
+  body: String!
+  exercise: Exercise
+  "Propuesta aplicable (deload, cambio de ejercicio…)"
+  proposalId: ID
+  createdAt: DateTime!
+}
+enum AiInsightKind { PLATEAU_DETECTED DELOAD_RECOMMENDED PROGRESSION_SUGGESTION FORM_TIP MILESTONE }
+
+type User {
+  id: ID!
+  email: String!
+  entitlement: String!
+  profile: JSON!
+  gamification: GamificationState!
+}
+type GamificationState { level: Int!, xp: Int!, xpForNextLevel: Int!, streak: Streak! }

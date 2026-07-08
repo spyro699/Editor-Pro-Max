@@ -1,0 +1,76 @@
+# CI de IronFlow (gym-tracker): lint + test + build en cada PR.
+# Despliegue: merge a main → staging; tag v* → producción (docs/13-estrategia-despliegue.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["gym-tracker/**"]
+  pull_request:
+    paths: ["gym-tracker/**"]
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gym-tracker/backend
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ironflow
+          POSTGRES_PASSWORD: ironflow
+          POSTGRES_DB: ironflow_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U ironflow"
+          --health-interval 5s --health-timeout 5s --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    env:
+      DATABASE_URL: postgresql://ironflow:ironflow@localhost:5432/ironflow_test
+      REDIS_URL: redis://localhost:6379
+      JWT_SECRET: ci-secret-only-for-tests-32-chars!!
+      ANTHROPIC_API_KEY: test-key
+      S3_BUCKET: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: gym-tracker/backend/package.json
+      - run: npm install
+      - run: npx prisma generate
+      - run: npm run lint --if-present
+      - run: npx prisma migrate deploy || npx prisma db push
+      - run: npm test -- --coverage
+      - run: npm run build
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gym-tracker/frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: dart analyze --fatal-infos
+      - run: flutter test
+      - run: flutter build web --release
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: [backend]
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t ironflow-api:${{ github.sha }} gym-tracker/backend
+      # push a registry + deploy staging: se configura con secrets del entorno

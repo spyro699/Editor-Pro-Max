@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IronFlow — Prototipo UI de alta fidelidad</title>
+<style>
+  /* ═══ Design tokens "Forge" (docs/06-design-system.md) ═══ */
+  :root {
+    --primary:#4F46E5; --on-primary:#fff;
+    --surface:#FAFAFB; --card:#FFFFFF; --card-high:#F4F4F6;
+    --outline:#E4E4EA; --text:#17171C; --text-2:#6E6E7A;
+    --success:#059669; --warning:#D97706; --danger:#DC2626; --gold:#CA8A04;
+    --gold-bg:rgba(202,138,4,.12); --success-bg:rgba(5,150,105,.1); --primary-bg:rgba(79,70,229,.12);
+  }
+  [data-theme="dark"] {
+    --primary:#818CF8; --on-primary:#1E1B4B;
+    --surface:#0B0B0F; --card:#16161D; --card-high:#1F1F28;
+    --outline:#2A2A35; --text:#F4F4F6; --text-2:#9A9AA6;
+    --success:#34D399; --warning:#FBBF24; --danger:#F87171; --gold:#FACC15;
+    --gold-bg:rgba(250,204,21,.12); --success-bg:rgba(52,211,153,.12); --primary-bg:rgba(129,140,248,.16);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family:'Inter',-apple-system,'Segoe UI',Roboto,sans-serif;
+    background:var(--surface); color:var(--text);
+    padding:32px 16px; transition:background .25s;
+  }
+  .num { font-variant-numeric:tabular-nums; }
+  header.page { max-width:1240px; margin:0 auto 28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+  header.page h1 { font-size:24px; font-weight:700; letter-spacing:-.02em; }
+  header.page p { color:var(--text-2); font-size:14px; margin-top:4px; }
+  .theme-btn { background:var(--card); color:var(--text); border:1px solid var(--outline); border-radius:14px; padding:10px 18px; font-size:14px; font-weight:600; cursor:pointer; }
+
+  .phones { display:flex; flex-wrap:wrap; gap:28px; justify-content:center; max-width:1240px; margin:0 auto; }
+  .phone {
+    width:290px; background:var(--surface); border:1px solid var(--outline);
+    border-radius:36px; overflow:hidden; box-shadow:0 20px 50px rgba(0,0,0,.18);
+    display:flex; flex-direction:column; height:600px;
+  }
+  .phone-label { text-align:center; font-size:13px; font-weight:600; color:var(--text-2); margin-top:10px; text-transform:uppercase; letter-spacing:.06em; }
+  .screen { flex:1; overflow-y:auto; padding:18px 16px 8px; scrollbar-width:none; }
+  .screen::-webkit-scrollbar { display:none; }
+
+  .card { background:var(--card); border:1px solid var(--outline); border-radius:20px; padding:14px; margin-bottom:10px; }
+  .label { font-size:10px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-2); }
+  .hero { font-size:22px; font-weight:700; letter-spacing:-.01em; }
+  .sub { font-size:12px; color:var(--text-2); }
+  .btn { display:block; width:100%; background:var(--primary); color:var(--on-primary); border:none; border-radius:14px; padding:14px; font-size:15px; font-weight:600; cursor:pointer; text-align:center; }
+  .btn-xl { padding:18px; font-size:16px; letter-spacing:.02em; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px; }
+  .grid2 .card { margin-bottom:0; }
+  .delta-up { color:var(--success); font-size:11px; font-weight:600; }
+  .delta-down { color:var(--danger); font-size:11px; font-weight:600; }
+
+  .navbar { display:flex; border-top:1px solid var(--outline); background:var(--card); padding:8px 6px 12px; }
+  .navbar div { flex:1; text-align:center; font-size:10px; color:var(--text-2); cursor:default; }
+  .navbar .ico { font-size:20px; display:block; margin-bottom:2px; }
+  .navbar .active { color:var(--primary); font-weight:600; }
+  .fab { width:46px; height:46px; background:var(--primary); border-radius:16px; color:var(--on-primary); font-size:24px; line-height:46px; text-align:center; margin:-20px auto 0; box-shadow:0 6px 16px rgba(79,70,229,.4); }
+
+  /* Workout screen */
+  .progressbar { height:4px; background:var(--card-high); border-radius:2px; margin:8px 0 12px; overflow:hidden; }
+  .progressbar div { height:100%; width:55%; background:var(--primary); border-radius:2px; }
+  .setrow { display:flex; align-items:center; gap:6px; background:var(--card); border:1px solid var(--outline); border-radius:14px; padding:8px 10px; margin-bottom:8px; height:52px; }
+  .setrow.done { background:var(--success-bg); border-color:transparent; }
+  .setrow.pr { background:var(--gold-bg); border:2px solid var(--gold); }
+  .setrow.active { border:2px solid var(--primary); }
+  .setrow .n { width:16px; font-size:13px; font-weight:600; color:var(--text-2); }
+  .setrow .val { flex:1; text-align:center; font-size:15px; font-weight:600; }
+  .setrow .val small { display:block; font-size:9px; font-weight:600; color:var(--text-2); text-transform:uppercase; letter-spacing:.06em; }
+  .check { width:34px; height:34px; border-radius:10px; text-align:center; line-height:34px; font-size:16px; }
+  .check.on { background:var(--success); color:#fff; }
+  .check.gold { background:var(--gold); color:#fff; }
+  .check.off { background:var(--card-high); color:var(--text-2); }
+  .stepper { display:flex; gap:8px; margin:4px 0 12px; }
+  .stepper button { flex:1; background:var(--card-high); color:var(--text); border:1px solid var(--outline); border-radius:12px; padding:12px; font-size:15px; font-weight:700; cursor:pointer; }
+  .timer-pill { display:flex; align-items:center; justify-content:space-between; background:var(--primary-bg); border:1.5px solid var(--primary); border-radius:999px; padding:10px 14px; margin-bottom:10px; }
+  .timer-pill b { color:var(--primary); font-size:15px; }
+  .timer-pill span { font-size:12px; font-weight:600; color:var(--primary); cursor:pointer; }
+  .chips { display:flex; gap:6px; overflow-x:auto; margin-bottom:12px; scrollbar-width:none; }
+  .chip { flex-shrink:0; font-size:11px; font-weight:600; padding:7px 12px; border-radius:999px; background:var(--card); border:1px solid var(--outline); color:var(--text-2); white-space:nowrap; }
+  .chip.sel { background:var(--primary); color:var(--on-primary); border-color:var(--primary); }
+
+  /* Charts */
+  .chart { display:flex; align-items:flex-end; gap:5px; height:64px; margin-top:10px; }
+  .chart div { flex:1; background:var(--primary); border-radius:4px 4px 2px 2px; opacity:.85; }
+  .ring { display:flex; gap:12px; align-items:center; }
+  .ring svg { flex-shrink:0; }
+  .goalbar { height:6px; background:var(--card-high); border-radius:3px; overflow:hidden; margin-top:6px; }
+  .goalbar div { height:100%; background:var(--primary); border-radius:3px; }
+
+  /* AI chat */
+  .msg { max-width:85%; border-radius:16px; padding:10px 12px; font-size:13px; line-height:1.45; margin-bottom:8px; }
+  .msg.user { background:var(--primary); color:var(--on-primary); margin-left:auto; border-bottom-right-radius:4px; }
+  .msg.ai { background:var(--card); border:1px solid var(--outline); border-bottom-left-radius:4px; }
+  .diff { font-size:12px; border-left:3px solid var(--primary); padding:6px 10px; margin:8px 0; background:var(--card-high); border-radius:0 10px 10px 0; }
+  .diff .rm { color:var(--danger); }
+  .diff .add { color:var(--success); }
+  .ai-actions { display:flex; gap:6px; margin-top:8px; }
+  .ai-actions button { flex:1; font-size:11px; font-weight:600; padding:8px; border-radius:10px; border:1px solid var(--outline); background:var(--card-high); color:var(--text); cursor:pointer; }
+  .ai-actions button.pri { background:var(--primary); color:var(--on-primary); border-color:var(--primary); }
+  .input-bar { display:flex; gap:8px; padding:10px 0; }
+  .input-bar input { flex:1; border:1px solid var(--outline); background:var(--card); color:var(--text); border-radius:999px; padding:11px 16px; font-size:13px; outline:none; }
+  .input-bar .send { width:42px; height:42px; border:none; border-radius:50%; background:var(--primary); color:var(--on-primary); font-size:16px; cursor:pointer; }
+  .streak-flame { font-size:26px; }
+  footer { text-align:center; color:var(--text-2); font-size:13px; margin-top:36px; }
+</style>
+</head>
+<body data-theme="dark">
+
+<header class="page">
+  <div>
+    <h1>🏋️ IronFlow — UI de alta fidelidad</h1>
+    <p>Design System "Forge" · Material 3 · tokens en <code>frontend/lib/app/theme/tokens.dart</code></p>
+  </div>
+  <button class="theme-btn" onclick="document.body.dataset.theme = document.body.dataset.theme==='dark'?'light':'dark'; this.textContent = document.body.dataset.theme==='dark'?'☀️ Modo claro':'🌙 Modo oscuro'">☀️ Modo claro</button>
+</header>
+
+<div class="phones">
+
+  <!-- ═══ 1 · DASHBOARD ═══ -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div><div class="hero" style="font-size:19px">Hola, Carlos 👋</div><div class="sub">Martes, 8 de julio</div></div>
+          <div style="font-size:18px">🔔</div>
+        </div>
+        <div class="card" style="border-color:var(--primary)">
+          <div class="label">Próximo entreno</div>
+          <div style="font-size:15px;font-weight:600;margin:4px 0 2px">Pull Day · 6 ejercicios</div>
+          <div class="sub" style="margin-bottom:10px">~55 min · Dorsal, bíceps, trapecio</div>
+          <button class="btn">▶ &nbsp;Empezar</button>
+        </div>
+        <div class="grid2">
+          <div class="card"><div class="label">🔥 Racha</div><div class="hero num">12 <span style="font-size:13px">días</span></div><div class="delta-up">mejor: 23</div></div>
+          <div class="card"><div class="label">⏱ Semana</div><div class="hero num">3h 20m</div><div class="delta-up">▲ 12% vs ant.</div></div>
+        </div>
+        <div class="grid2">
+          <div class="card"><div class="label">⚖️ Peso</div><div class="hero num">78,2</div><div class="delta-up">▼ 0,3 kg sem</div></div>
+          <div class="card"><div class="label">🏋️ Volumen</div><div class="hero num">24.150</div><div class="delta-up">▲ 8% kg</div></div>
+        </div>
+        <div class="card">
+          <div class="label">🍗 Nutrición hoy</div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:4px">
+            <span class="hero num" style="font-size:17px">1.840 <span class="sub">/ 2.600 kcal</span></span>
+          </div>
+          <div class="goalbar"><div style="width:71%"></div></div>
+          <div class="sub num" style="margin-top:6px">P 120g · C 180g · G 60g · 💧 1,5L</div>
+        </div>
+        <div class="card">
+          <div class="label">Objetivos</div>
+          <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span>Press banca 100 kg</span><b class="num">92%</b></div>
+          <div class="goalbar"><div style="width:92%"></div></div>
+          <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:13px"><span>Peso corporal 76 kg</span><b class="num">54%</b></div>
+          <div class="goalbar"><div style="width:54%"></div></div>
+        </div>
+      </div>
+      <div class="navbar">
+        <div class="active"><span class="ico">⌂</span>Inicio</div>
+        <div><span class="ico">▤</span>Rutinas</div>
+        <div><div class="fab">＋</div></div>
+        <div><span class="ico">📈</span>Progreso</div>
+        <div><span class="ico">☰</span>Más</div>
+      </div>
+    </div>
+    <div class="phone-label">Dashboard</div>
+  </div>
+
+  <!-- ═══ 2 · ENTRENAMIENTO ACTIVO ═══ -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:16px">⌄</span>
+          <b class="num" style="font-size:19px">23:14</b>
+          <span style="color:var(--primary);font-size:13px;font-weight:600">Terminar</span>
+        </div>
+        <div class="progressbar"><div></div></div>
+        <div class="sub num" style="text-align:center;margin-bottom:10px">12 / 22 series</div>
+        <div class="chips">
+          <span class="chip">✓ Press banca</span>
+          <span class="chip sel">Dominadas</span>
+          <span class="chip">Remo barra</span>
+          <span class="chip">Face pull</span>
+        </div>
+        <div style="font-size:17px;font-weight:700">Dominadas lastradas</div>
+        <div class="sub" style="margin:2px 0 10px">Anterior: 4×8 @ +10 kg &nbsp;·&nbsp; ⋮ cambiar ejercicio</div>
+
+        <div class="setrow done"><span class="n">1</span><span class="val num">+10<small>kg</small></span><span class="val num">8<small>reps</small></span><span class="check on">✓</span></div>
+        <div class="setrow pr"><span class="n">2</span><span class="val num">+12,5<small>kg</small></span><span class="val num">8<small>reps</small></span><span class="check gold">🏆</span></div>
+        <div class="setrow active"><span class="n">3</span><span class="val num">+12,5<small>kg</small></span><span class="val num">8<small>reps</small></span><span class="check off">○</span></div>
+        <div class="setrow"><span class="n">4</span><span class="val num" style="opacity:.5">+10<small>kg</small></span><span class="val num" style="opacity:.5">8<small>reps</small></span><span class="check off">○</span></div>
+
+        <div class="stepper"><button>− 2,5 kg</button><button>+ 2,5 kg</button></div>
+
+        <div class="timer-pill">
+          <span>−30s</span>
+          <b class="num">DESCANSO &nbsp;1:47</b>
+          <span>Saltar</span>
+          <span>+30s</span>
+        </div>
+        <button class="btn btn-xl">COMPLETAR SERIE</button>
+        <div style="height:10px"></div>
+      </div>
+    </div>
+    <div class="phone-label">Entrenamiento activo</div>
+  </div>
+
+  <!-- ═══ 3 · PROGRESO ═══ -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="hero" style="font-size:19px;margin-bottom:10px">Progreso</div>
+        <div class="chips">
+          <span class="chip">Semana</span><span class="chip sel">Mes</span><span class="chip">Año</span>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <div><div class="label">Peso corporal</div><div class="hero num">78,2 kg</div></div>
+            <div class="delta-up num">▼ 2,1 kg / 8 sem</div>
+          </div>
+          <div class="chart">
+            <div style="height:95%"></div><div style="height:90%"></div><div style="height:88%"></div><div style="height:82%"></div><div style="height:78%"></div><div style="height:74%"></div><div style="height:72%"></div><div style="height:68%"></div>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card"><div class="label">Grasa</div><div class="hero num" style="font-size:18px">16,2%</div><div class="delta-up">▼ 1,4</div></div>
+          <div class="card"><div class="label">Músculo</div><div class="hero num" style="font-size:18px">36,4 kg</div><div class="delta-up">▲ 0,8</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <div class="label">Fuerza · e1RM press banca</div><div class="delta-up num">▲ 6,5 kg</div>
+          </div>
+          <div class="chart" style="height:48px">
+            <div style="height:52%"></div><div style="height:56%"></div><div style="height:55%"></div><div style="height:62%"></div><div style="height:66%"></div><div style="height:64%"></div><div style="height:74%"></div><div style="height:82%"></div>
+          </div>
+          <div class="sub num" style="margin-top:6px">98 → 104,5 kg este mes</div>
+        </div>
+        <div class="card">
+          <div class="label" style="margin-bottom:8px">📷 Fotos de progreso</div>
+          <div style="display:flex;gap:8px">
+            <div style="flex:1;height:84px;border-radius:12px;background:var(--card-high);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-2)">1 mar</div>
+            <div style="display:flex;align-items:center;color:var(--text-2)">⇆</div>
+            <div style="flex:1;height:84px;border-radius:12px;background:var(--card-high);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--text-2)">8 jul</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="label">Volumen semanal por músculo</div>
+          <div class="sub" style="margin-top:6px">Pecho ▇▇▇▇▇ 5.240 kg<br>Espalda ▇▇▇▇ 4.820 kg<br>Pierna ▇▇▇ 3.980 kg</div>
+        </div>
+      </div>
+      <div class="navbar">
+        <div><span class="ico">⌂</span>Inicio</div>
+        <div><span class="ico">▤</span>Rutinas</div>
+        <div><div class="fab">＋</div></div>
+        <div class="active"><span class="ico">📈</span>Progreso</div>
+        <div><span class="ico">☰</span>Más</div>
+      </div>
+    </div>
+    <div class="phone-label">Progreso</div>
+  </div>
+
+  <!-- ═══ 4 · COACH IA ═══ -->
+  <div>
+    <div class="phone">
+      <div class="screen">
+        <div class="hero" style="font-size:19px;margin-bottom:2px">✦ Coach IA</div>
+        <div class="sub" style="margin-bottom:12px">Conoce tu historial, tus lesiones y tu equipo</div>
+        <div class="chips">
+          <span class="chip">Tengo 40 min</span><span class="chip">Entreno en casa</span><span class="chip">Me duele el hombro</span>
+        </div>
+        <div class="msg user">No puedo hacer sentadillas hoy, me molesta la rodilla</div>
+        <div class="msg ai">
+          Entendido 👍 Adapto tu Leg Day quitando la carga axial y de flexión profunda:
+          <div class="diff">
+            <div class="rm">− Sentadilla trasera 4×8</div>
+            <div class="add">+ Prensa 45° (rango parcial) 4×10</div>
+            <div class="rm">− Zancadas caminando 3×12</div>
+            <div class="add">+ Curl femoral tumbado 3×12</div>
+          </div>
+          <b>¿Por qué?</b> La prensa con rango controlado mantiene el estímulo de cuádriceps con mucho menos estrés patelofemoral. Si la molestia sigue mañana, dímelo y programamos descarga.
+          <div class="ai-actions">
+            <button class="pri">✓ Aplicar a rutina</button>
+            <button>Ver cambios</button>
+            <button>Deshacer</button>
+          </div>
+        </div>
+        <div class="msg ai" style="border-color:var(--warning)">
+          ⚠️ <b>Aviso de estancamiento</b>: llevas 3 semanas sin progresar en press banca. Te sugiero un deload esta semana (−45% volumen) y volver con 77,5 kg × 8.
+          <div class="ai-actions"><button class="pri">Programar deload</button><button>Ignorar</button></div>
+        </div>
+      </div>
+      <div class="input-bar" style="padding:10px 14px">
+        <input placeholder="Pregunta a tu coach…">
+        <button class="send">➤</button>
+      </div>
+    </div>
+    <div class="phone-label">AI Personal Trainer</div>
+  </div>
+
+</div>
+
+<footer>
+  IronFlow · Prototipo navegable de referencia — las 16 pantallas completas están especificadas en <code>docs/05-wireframes.md</code>
+</footer>
+
+</body>
+</html>
