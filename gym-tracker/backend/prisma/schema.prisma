@@ -1,0 +1,658 @@
+// IronFlow — Esquema de base de datos (PostgreSQL)
+// Fuente de la verdad del modelo de datos. Ver docs/04-modelo-datos-erd.md
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────── Usuarios y perfil ───────────────────────────
+
+enum ExperienceLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum GoalType {
+  HYPERTROPHY
+  STRENGTH
+  CUTTING
+  RECOMP
+  ENDURANCE
+  POWERLIFTING
+  CROSS_TRAINING
+  WEIGHT_LOSS
+}
+
+enum Entitlement {
+  FREE
+  PREMIUM
+  LIFETIME
+}
+
+model User {
+  id             String    @id @default(uuid()) @db.Uuid
+  email          String    @unique
+  passwordHash   String?   // null si solo OAuth
+  oauthProvider  String?   // google | apple
+  oauthSubject   String?
+  entitlement    Entitlement @default(FREE)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  deletedAt      DateTime?
+
+  profile        UserProfile?
+  routines       Routine[]
+  sessions       WorkoutSession[]
+  bodyMetrics    BodyMetric[]
+  photos         ProgressPhoto[]
+  mealLogs       MealLog[]
+  waterLogs      WaterLog[]
+  goals          Goal[]
+  records        PersonalRecord[]
+  achievements   UserAchievement[]
+  gamification   GamificationState?
+  xpEvents       XpEvent[]
+  conversations  AiConversation[]
+  devices        Device[]
+  refreshTokens  RefreshToken[]
+  healthAccounts HealthSyncAccount[]
+  statsDaily     UserStatsDaily[]
+  customExercises Exercise[]
+
+  @@unique([oauthProvider, oauthSubject])
+  @@map("users")
+}
+
+model UserProfile {
+  userId          String   @id @db.Uuid
+  displayName     String
+  birthDate       DateTime?
+  sex             String?  // M | F | X
+  heightCm        Decimal? @db.Decimal(5, 2)
+  experience      ExperienceLevel @default(BEGINNER)
+  primaryGoal     GoalType @default(HYPERTROPHY)
+  injuries        String[] // ej: ["hombro derecho"]
+  gymName         String?
+  availableEquipment String[] // slugs de Equipment
+  weeklyDays      Int      @default(3)
+  preferredUnit   String   @default("kg") // kg | lb
+  locale          String   @default("es")
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("user_profiles")
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  tokenHash String   @unique
+  familyId  String   @db.Uuid // detección de reuso (rotación)
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+model Device {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  fcmToken  String   @unique
+  platform  String   // ios | android | web
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("devices")
+}
+
+// ─────────────────────────── Biblioteca de ejercicios ───────────────────────────
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum ExerciseType {
+  COMPOUND
+  ISOLATION
+  CARDIO
+  MOBILITY
+  PLYOMETRIC
+}
+
+model Muscle {
+  id        Int    @id @default(autoincrement())
+  slug      String @unique // chest, lats, quads...
+  name      String // nombre localizable (clave i18n)
+  bodyPart  String // upper | lower | core
+
+  primaryFor   ExerciseMuscle[] @relation("primary")
+
+  @@map("muscles")
+}
+
+model Equipment {
+  id   Int    @id @default(autoincrement())
+  slug String @unique // barbell, dumbbell, cable, machine, bodyweight...
+  name String
+
+  exercises Exercise[]
+
+  @@map("equipment")
+}
+
+model Exercise {
+  id             String       @id @default(uuid()) @db.Uuid
+  slug           String       @unique
+  name           String
+  instructions   String[]     // pasos 1..n
+  commonMistakes String[]
+  tips           String[]
+  difficulty     Difficulty   @default(INTERMEDIATE)
+  type           ExerciseType @default(COMPOUND)
+  equipmentId    Int
+  popularity     Int          @default(0) // uso agregado, para ordenar
+  isCustom       Boolean      @default(false)
+  ownerId        String?      @db.Uuid    // solo ejercicios custom
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  deletedAt      DateTime?
+
+  equipment      Equipment        @relation(fields: [equipmentId], references: [id])
+  owner          User?            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  muscles        ExerciseMuscle[]
+  media          ExerciseMedia[]
+  routineItems   RoutineExercise[]
+  sessionItems   SessionExercise[]
+  records        PersonalRecord[]
+
+  // El índice GIN full-text (search_vector) se crea por migración SQL manual.
+  @@index([equipmentId])
+  @@index([type, difficulty])
+  @@index([popularity(sort: Desc)])
+  @@map("exercises")
+}
+
+model ExerciseMuscle {
+  exerciseId String  @db.Uuid
+  muscleId   Int
+  isPrimary  Boolean @default(false)
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  muscle   Muscle   @relation("primary", fields: [muscleId], references: [id])
+
+  @@id([exerciseId, muscleId])
+  @@index([muscleId])
+  @@map("exercise_muscles")
+}
+
+model ExerciseMedia {
+  id         String @id @default(uuid()) @db.Uuid
+  exerciseId String @db.Uuid
+  kind       String // GIF | VIDEO | THUMB
+  url        String
+  locale     String @default("*")
+
+  exercise Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+
+  @@index([exerciseId])
+  @@map("exercise_media")
+}
+
+// ─────────────────────────── Rutinas (plantillas) ───────────────────────────
+
+enum GroupType {
+  SUPERSET
+  DROPSET
+  GIANT_SET
+  CIRCUIT
+}
+
+enum SetType {
+  NORMAL
+  WARMUP
+  DROP
+  FAILURE
+  AMRAP
+}
+
+model Routine {
+  id          String   @id @db.Uuid // UUIDv7 generado en cliente (offline)
+  userId      String   @db.Uuid
+  name        String
+  description String?
+  isTemplate  Boolean  @default(false)
+  isArchived  Boolean  @default(false)
+  shareCode   String?  @unique // código corto para compartir/importar
+  folder      String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercises RoutineExercise[]
+  sessions  WorkoutSession[]
+
+  @@index([userId, updatedAt]) // sync delta
+  @@map("routines")
+}
+
+model RoutineExercise {
+  id           String     @id @db.Uuid
+  routineId    String     @db.Uuid
+  exerciseId   String     @db.Uuid
+  position     Int        // orden en la rutina
+  groupId      String?    @db.Uuid // ejercicios con mismo groupId van encadenados
+  groupType    GroupType?
+  orderInGroup Int?
+  restSeconds  Int        @default(120)
+  notes        String?
+
+  routine  Routine       @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  exercise Exercise      @relation(fields: [exerciseId], references: [id])
+  sets     SetTemplate[]
+
+  @@index([routineId, position])
+  @@map("routine_exercises")
+}
+
+model SetTemplate {
+  id                String  @id @db.Uuid
+  routineExerciseId String  @db.Uuid
+  setNumber         Int
+  setType           SetType @default(NORMAL)
+  targetWeightKg    Decimal? @db.Decimal(6, 2)
+  targetRepsMin     Int?
+  targetRepsMax     Int?
+  targetRpe         Decimal? @db.Decimal(3, 1)
+  targetRir         Int?
+  tempo             String?  // "3-1-1-0" excéntrica-pausa-concéntrica-pausa
+
+  routineExercise RoutineExercise @relation(fields: [routineExerciseId], references: [id], onDelete: Cascade)
+
+  @@index([routineExerciseId, setNumber])
+  @@map("set_templates")
+}
+
+// ─────────────────────────── Entrenamientos (histórico) ───────────────────────────
+
+enum SessionStatus {
+  ACTIVE
+  FINISHED
+  DISCARDED
+}
+
+model WorkoutSession {
+  id          String        @id @db.Uuid
+  userId      String        @db.Uuid
+  routineId   String?       @db.Uuid // snapshot: la sesión copia la plantilla
+  name        String
+  status      SessionStatus @default(ACTIVE)
+  startedAt   DateTime
+  finishedAt  DateTime?
+  durationSec Int?
+  totalVolumeKg Decimal?    @db.Decimal(10, 2)
+  totalSets   Int?
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  deletedAt   DateTime?
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  routine   Routine?          @relation(fields: [routineId], references: [id], onDelete: SetNull)
+  exercises SessionExercise[]
+
+  @@index([userId, startedAt(sort: Desc)]) // calendario e historial
+  @@index([userId, updatedAt])             // sync delta
+  @@map("workout_sessions")
+}
+
+model SessionExercise {
+  id           String     @id @db.Uuid
+  sessionId    String     @db.Uuid
+  exerciseId   String     @db.Uuid
+  position     Int
+  groupId      String?    @db.Uuid
+  groupType    GroupType?
+  restSeconds  Int        @default(120)
+  notes        String?
+
+  session  WorkoutSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+  sets     SetLog[]
+
+  @@index([sessionId, position])
+  @@map("session_exercises")
+}
+
+model SetLog {
+  id                String   @id @db.Uuid // UUIDv7 cliente
+  sessionExerciseId String   @db.Uuid
+  userId            String   @db.Uuid // denormalizado: consultas de historial/PR
+  exerciseId        String   @db.Uuid // denormalizado
+  setNumber         Int
+  setType           SetType  @default(NORMAL)
+  weightKg          Decimal  @db.Decimal(6, 2)
+  reps              Int
+  rpe               Decimal? @db.Decimal(3, 1)
+  rir               Int?
+  tempo             String?
+  restSeconds       Int?
+  durationSeconds   Int?
+  velocityMs        Decimal? @db.Decimal(4, 2) // VBT futuro
+  isPersonalRecord  Boolean  @default(false)
+  notes             String?
+  performedAt       DateTime
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  deletedAt         DateTime?
+
+  sessionExercise SessionExercise @relation(fields: [sessionExerciseId], references: [id], onDelete: Cascade)
+
+  @@index([userId, exerciseId, performedAt(sort: Desc)]) // "última vez" + PRs
+  @@index([userId, updatedAt])                            // sync delta
+  @@map("set_logs")
+}
+
+enum PrKind {
+  WEIGHT
+  REPS
+  VOLUME
+  E1RM
+  DURATION
+}
+
+model PersonalRecord {
+  id         String   @id @default(uuid()) @db.Uuid
+  userId     String   @db.Uuid
+  exerciseId String   @db.Uuid
+  kind       PrKind
+  value      Decimal  @db.Decimal(10, 2)
+  setLogId   String?  @db.Uuid
+  achievedAt DateTime
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exercise Exercise @relation(fields: [exerciseId], references: [id])
+
+  @@index([userId, exerciseId, kind, value(sort: Desc)])
+  @@map("personal_records")
+}
+
+// ─────────────────────────── Progreso corporal ───────────────────────────
+
+model BodyMetric {
+  id          String   @id @db.Uuid
+  userId      String   @db.Uuid
+  measuredAt  DateTime
+  weightKg    Decimal? @db.Decimal(5, 2)
+  bodyFatPct  Decimal? @db.Decimal(4, 1)
+  muscleMassKg Decimal? @db.Decimal(5, 2)
+  // medidas corporales en cm
+  neckCm      Decimal? @db.Decimal(5, 1)
+  chestCm     Decimal? @db.Decimal(5, 1)
+  waistCm     Decimal? @db.Decimal(5, 1)
+  hipsCm      Decimal? @db.Decimal(5, 1)
+  bicepsCm    Decimal? @db.Decimal(5, 1)
+  thighCm     Decimal? @db.Decimal(5, 1)
+  calfCm      Decimal? @db.Decimal(5, 1)
+  source      String   @default("manual") // manual | apple_health | google_fit | garmin | fitbit | samsung
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, measuredAt(sort: Desc)])
+  @@index([userId, updatedAt])
+  @@map("body_metrics")
+}
+
+model ProgressPhoto {
+  id          String   @id @db.Uuid
+  userId      String   @db.Uuid
+  takenAt     DateTime
+  s3Key       String
+  thumbS3Key  String?
+  pose        String?  // front | side | back
+  weightKg    Decimal? @db.Decimal(5, 2)
+  uploadStatus String  @default("pending") // pending | uploaded
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  deletedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, takenAt(sort: Desc)])
+  @@map("progress_photos")
+}
+
+// ─────────────────────────── Nutrición ───────────────────────────
+
+model FoodItem {
+  id        String  @id @default(uuid()) @db.Uuid
+  barcode   String? @unique
+  name      String
+  brand     String?
+  // valores por 100g
+  kcal      Decimal @db.Decimal(6, 1)
+  proteinG  Decimal @db.Decimal(5, 1)
+  carbsG    Decimal @db.Decimal(5, 1)
+  fatG      Decimal @db.Decimal(5, 1)
+  source    String  @default("off") // off = Open Food Facts | custom
+  createdAt DateTime @default(now())
+
+  mealLogs MealLog[]
+
+  @@map("food_items")
+}
+
+enum MealType {
+  BREAKFAST
+  LUNCH
+  DINNER
+  SNACK
+}
+
+model MealLog {
+  id         String   @id @db.Uuid
+  userId     String   @db.Uuid
+  foodItemId String?  @db.Uuid
+  date       DateTime @db.Date
+  mealType   MealType
+  description String? // entrada libre sin foodItem
+  grams      Decimal  @db.Decimal(6, 1)
+  // macros denormalizadas al momento del registro (histórico inmutable)
+  kcal       Decimal  @db.Decimal(6, 1)
+  proteinG   Decimal  @db.Decimal(5, 1)
+  carbsG     Decimal  @db.Decimal(5, 1)
+  fatG       Decimal  @db.Decimal(5, 1)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  deletedAt  DateTime?
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  foodItem FoodItem? @relation(fields: [foodItemId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+  @@index([userId, updatedAt])
+  @@map("meal_logs")
+}
+
+model WaterLog {
+  id        String   @id @db.Uuid
+  userId    String   @db.Uuid
+  date      DateTime @db.Date
+  ml        Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  deletedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+  @@map("water_logs")
+}
+
+// ─────────────────────────── Objetivos ───────────────────────────
+
+model Goal {
+  id           String   @id @db.Uuid
+  userId       String   @db.Uuid
+  type         GoalType
+  title        String   // "Press banca 100kg"
+  targetValue  Decimal? @db.Decimal(8, 2)
+  currentValue Decimal? @db.Decimal(8, 2)
+  unit         String?  // kg | % | sesiones
+  exerciseId   String?  @db.Uuid
+  deadline     DateTime?
+  completedAt  DateTime?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  deletedAt    DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, updatedAt])
+  @@map("goals")
+}
+
+// ─────────────────────────── Gamificación ───────────────────────────
+
+model GamificationState {
+  userId          String   @id @db.Uuid
+  level           Int      @default(1)
+  xp              Int      @default(0)
+  currentStreak   Int      @default(0)
+  longestStreak   Int      @default(0)
+  lastWorkoutDate DateTime? @db.Date
+  streakFreezes   Int      @default(1) // protector de racha semanal
+  updatedAt       DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("gamification_states")
+}
+
+model XpEvent {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  source    String   // session_finished | pr | streak | challenge | achievement
+  refId     String?  @db.Uuid
+  amount    Int
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, source, refId]) // idempotencia: un evento no da XP dos veces
+  @@map("xp_events")
+}
+
+model Achievement {
+  id          String @id @default(uuid()) @db.Uuid
+  slug        String @unique // first-workout, streak-30, bench-100kg...
+  name        String
+  description String
+  icon        String
+  xpReward    Int    @default(50)
+  tier        String @default("bronze") // bronze | silver | gold
+
+  unlocks UserAchievement[]
+
+  @@map("achievements")
+}
+
+model UserAchievement {
+  userId        String   @db.Uuid
+  achievementId String   @db.Uuid
+  unlockedAt    DateTime @default(now())
+
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+
+  @@id([userId, achievementId])
+  @@map("user_achievements")
+}
+
+// ─────────────────────────── Estadísticas pre-agregadas ───────────────────────────
+
+model UserStatsDaily {
+  userId            String   @db.Uuid
+  date              DateTime @db.Date
+  sessionsCount     Int      @default(0)
+  totalVolumeKg     Decimal  @default(0) @db.Decimal(10, 2)
+  totalSets         Int      @default(0)
+  totalReps         Int      @default(0)
+  workoutSeconds    Int      @default(0)
+  caloriesEstimated Int      @default(0)
+  volumeByMuscle    Json     @default("{}") // { "chest": 4200, ... }
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+  @@map("user_stats_daily")
+}
+
+// ─────────────────────────── IA Trainer ───────────────────────────
+
+model AiConversation {
+  id        String   @id @db.Uuid
+  userId    String   @db.Uuid
+  title     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user     User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages AiMessage[]
+
+  @@index([userId, updatedAt(sort: Desc)])
+  @@map("ai_conversations")
+}
+
+model AiMessage {
+  id             String   @id @default(uuid()) @db.Uuid
+  conversationId String   @db.Uuid
+  role           String   // user | assistant
+  content        String
+  // propuesta estructurada de cambio de rutina (diff aplicable), si la hay
+  proposal       Json?
+  proposalStatus String?  // pending | applied | dismissed
+  tokensUsed     Int      @default(0)
+  createdAt      DateTime @default(now())
+
+  conversation AiConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
+  @@map("ai_messages")
+}
+
+// ─────────────────────────── Integraciones de salud ───────────────────────────
+
+model HealthSyncAccount {
+  id           String   @id @default(uuid()) @db.Uuid
+  userId       String   @db.Uuid
+  provider     String   // apple_health | google_fit | garmin | fitbit | samsung
+  accessToken  String?  // cifrado a nivel de app
+  refreshToken String?
+  scopes       String[]
+  lastSyncAt   DateTime?
+  createdAt    DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, provider])
+  @@map("health_sync_accounts")
+}

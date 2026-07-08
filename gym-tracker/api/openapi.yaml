@@ -1,0 +1,686 @@
+openapi: 3.1.0
+info:
+  title: IronFlow API
+  version: 1.0.0
+  description: |
+    API REST de IronFlow (Gym Tracker). Convenciones en docs/08-api-rest.md.
+    - Auth: Bearer JWT (15 min) + refresh rotativo.
+    - Pesos en kg. Fechas ISO-8601 UTC. IDs UUIDv7 (generables en cliente).
+    - Errores: RFC 9457 Problem Details.
+servers:
+  - url: https://api.ironflow.app/v1
+security:
+  - bearerAuth: []
+
+tags:
+  - name: auth
+  - name: profile
+  - name: exercises
+  - name: routines
+  - name: workouts
+  - name: progress
+  - name: nutrition
+  - name: ai
+  - name: gamification
+  - name: sync
+
+paths:
+  /auth/register:
+    post:
+      tags: [auth]
+      security: []
+      summary: Registro con email y contraseña
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 10 }
+      responses:
+        "201": { $ref: "#/components/responses/AuthTokens" }
+        "409": { $ref: "#/components/responses/Problem" }
+
+  /auth/login:
+    post:
+      tags: [auth]
+      security: []
+      summary: Login con email y contraseña
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/AuthTokens" }
+        "401": { $ref: "#/components/responses/Problem" }
+
+  /auth/oauth/{provider}:
+    post:
+      tags: [auth]
+      security: []
+      summary: Login/registro con OAuth (Google o Apple)
+      parameters:
+        - name: provider
+          in: path
+          required: true
+          schema: { type: string, enum: [google, apple] }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idToken]
+              properties:
+                idToken: { type: string, description: ID token del proveedor }
+      responses:
+        "200": { $ref: "#/components/responses/AuthTokens" }
+
+  /auth/refresh:
+    post:
+      tags: [auth]
+      security: []
+      summary: Rotar refresh token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        "200": { $ref: "#/components/responses/AuthTokens" }
+        "401":
+          description: Token inválido o reuso detectado (familia revocada)
+
+  /me:
+    get:
+      tags: [profile]
+      summary: Perfil del usuario actual
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/UserProfile" }
+    patch:
+      tags: [profile]
+      summary: Actualizar perfil
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/UserProfile" }
+      responses:
+        "200": { description: OK }
+    delete:
+      tags: [profile]
+      summary: Borrado de cuenta (RGPD) — encola purga completa
+      responses:
+        "202": { description: Purga encolada }
+
+  /exercises:
+    get:
+      tags: [exercises]
+      summary: Buscar en la biblioteca (1000+ ejercicios)
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: Búsqueda full-text }
+        - { name: muscle, in: query, schema: { type: string }, description: Slug de músculo }
+        - { name: equipment, in: query, schema: { type: string } }
+        - { name: level, in: query, schema: { type: string, enum: [BEGINNER, INTERMEDIATE, ADVANCED] } }
+        - { name: type, in: query, schema: { type: string, enum: [COMPOUND, ISOLATION, CARDIO, MOBILITY, PLYOMETRIC] } }
+        - { name: sort, in: query, schema: { type: string, enum: [popularity, name], default: popularity } }
+        - { $ref: "#/components/parameters/cursor" }
+        - { $ref: "#/components/parameters/limit" }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: "#/components/schemas/Exercise" }
+                  nextCursor: { type: [string, "null"] }
+
+  /exercises/{id}:
+    get:
+      tags: [exercises]
+      summary: Detalle de ejercicio (media, instrucciones, errores, consejos)
+      parameters: [{ $ref: "#/components/parameters/id" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/Exercise" }
+
+  /routines:
+    get:
+      tags: [routines]
+      summary: Listar rutinas del usuario
+      parameters:
+        - { name: archived, in: query, schema: { type: boolean, default: false } }
+        - { name: template, in: query, schema: { type: boolean } }
+      responses:
+        "200": { description: OK }
+    post:
+      tags: [routines]
+      summary: Crear rutina (soporta supersets, dropsets, giant sets, circuitos)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RoutineInput" }
+      responses:
+        "201": { description: Creada }
+
+  /routines/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get: { tags: [routines], summary: Detalle, responses: { "200": { description: OK } } }
+    patch: { tags: [routines], summary: Editar, responses: { "200": { description: OK } } }
+    delete: { tags: [routines], summary: Borrar (soft), responses: { "204": { description: Borrada } } }
+
+  /routines/{id}/duplicate:
+    post:
+      tags: [routines]
+      summary: Duplicar rutina
+      parameters: [{ $ref: "#/components/parameters/id" }]
+      responses: { "201": { description: Copia creada } }
+
+  /routines/{id}/share:
+    post:
+      tags: [routines]
+      summary: Generar código corto para compartir
+      parameters: [{ $ref: "#/components/parameters/id" }]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      shareCode: { type: string, examples: ["IF-7GKX2"] }
+                      url: { type: string }
+
+  /routines/import:
+    post:
+      tags: [routines]
+      summary: Importar rutina por código o JSON exportado
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: object
+                  properties: { shareCode: { type: string } }
+                - { $ref: "#/components/schemas/RoutineInput" }
+      responses: { "201": { description: Importada } }
+
+  /routines/{id}/export:
+    get:
+      tags: [routines]
+      summary: Exportar rutina (JSON o CSV)
+      parameters:
+        - { $ref: "#/components/parameters/id" }
+        - { name: format, in: query, schema: { type: string, enum: [json, csv], default: json } }
+      responses: { "200": { description: OK } }
+
+  /workouts:
+    post:
+      tags: [workouts]
+      summary: Iniciar sesión de entrenamiento (snapshot de la rutina)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, startedAt]
+              properties:
+                id: { type: string, format: uuid, description: UUIDv7 generado en cliente }
+                routineId: { type: [string, "null"], format: uuid }
+                name: { type: string }
+                startedAt: { type: string, format: date-time }
+      responses: { "201": { description: Sesión creada con ejercicios copiados } }
+    get:
+      tags: [workouts]
+      summary: Historial de sesiones
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - { $ref: "#/components/parameters/cursor" }
+        - { $ref: "#/components/parameters/limit" }
+      responses: { "200": { description: OK } }
+
+  /workouts/{id}/sets:
+    post:
+      tags: [workouts]
+      summary: Registrar una serie (detecta PR en línea)
+      parameters:
+        - { $ref: "#/components/parameters/id" }
+        - { $ref: "#/components/parameters/idempotencyKey" }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SetLogInput" }
+      responses:
+        "201":
+          description: Serie registrada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/SetLog" }
+
+  /workouts/{id}/finish:
+    post:
+      tags: [workouts]
+      summary: Finalizar sesión → resumen, PRs, XP, racha
+      parameters: [{ $ref: "#/components/parameters/id" }]
+      responses:
+        "200":
+          description: Resumen
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/WorkoutSummary" }
+
+  /metrics:
+    get:
+      tags: [progress]
+      summary: Métricas corporales (peso, grasa, medidas)
+      parameters:
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+      responses: { "200": { description: OK } }
+    post:
+      tags: [progress]
+      summary: Registrar métrica corporal
+      responses: { "201": { description: Creada } }
+
+  /stats/dashboard:
+    get:
+      tags: [progress]
+      summary: Agregado del dashboard (racha, volumen semanal, kcal hoy, objetivos…)
+      responses: { "200": { description: OK } }
+
+  /photos/presign:
+    post:
+      tags: [progress]
+      summary: Obtener URL prefirmada S3 para subir foto de progreso
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      uploadUrl: { type: string }
+                      s3Key: { type: string }
+
+  /foods/barcode/{ean}:
+    get:
+      tags: [nutrition]
+      summary: Buscar alimento por código de barras
+      parameters:
+        - { name: ean, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: OK }
+        "404": { description: No encontrado (ofrecer alta manual) }
+
+  /meals:
+    get:
+      tags: [nutrition]
+      summary: Comidas del día
+      parameters:
+        - { name: date, in: query, required: true, schema: { type: string, format: date } }
+      responses: { "200": { description: OK } }
+    post:
+      tags: [nutrition]
+      summary: Registrar comida (macros denormalizadas)
+      responses: { "201": { description: Creada } }
+
+  /ai/generate-routine:
+    post:
+      tags: [ai]
+      summary: Generar rutina completa con IA según perfil y equipamiento
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                daysPerWeek: { type: integer, minimum: 1, maximum: 7 }
+                minutesPerSession: { type: integer }
+                focus: { type: string, description: "p.ej. 'priorizar espalda'" }
+      responses: { "201": { description: Rutinas creadas } }
+
+  /ai/adapt-routine:
+    post:
+      tags: [ai]
+      summary: Adaptar rutina con restricción en lenguaje natural
+      description: |
+        Ejemplos: "Tengo solo 40 minutos", "No puedo hacer sentadillas",
+        "Entreno en casa", "Tengo dolor de hombro". Devuelve una propuesta
+        (diff) explicada que el usuario aplica o descarta.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [routineId, constraint]
+              properties:
+                routineId: { type: string, format: uuid }
+                constraint: { type: string }
+      responses:
+        "200":
+          description: Propuesta de adaptación
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: "#/components/schemas/AiProposal" }
+
+  /ai/conversations/{id}/messages:
+    post:
+      tags: [ai]
+      summary: Mensaje al coach (respuesta en streaming SSE)
+      parameters: [{ $ref: "#/components/parameters/id" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content]
+              properties:
+                content: { type: string }
+      responses:
+        "200":
+          description: Stream SSE de la respuesta
+          content:
+            text/event-stream: { schema: { type: string } }
+
+  /ai/insights:
+    get:
+      tags: [ai]
+      summary: Insights nocturnos (estancamiento, deload recomendado)
+      responses: { "200": { description: OK } }
+
+  /gamification/state:
+    get:
+      tags: [gamification]
+      summary: Nivel, XP, racha, protectores
+      responses: { "200": { description: OK } }
+
+  /sync/push:
+    post:
+      tags: [sync]
+      summary: Empujar batch de mutaciones offline (idempotente)
+      parameters: [{ $ref: "#/components/parameters/idempotencyKey" }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [mutations]
+              properties:
+                mutations:
+                  type: array
+                  items: { $ref: "#/components/schemas/SyncMutation" }
+      responses:
+        "200":
+          description: Resultados por mutación
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        mutationId: { type: string }
+                        status: { type: string, enum: [applied, duplicate, conflict_resolved, rejected] }
+
+  /sync/pull:
+    get:
+      tags: [sync]
+      summary: Delta de cambios desde el cursor
+      parameters:
+        - { name: cursor, in: query, schema: { type: string }, description: "updated_at del último pull" }
+        - { $ref: "#/components/parameters/limit" }
+      responses:
+        "200":
+          description: Cambios por entidad + nuevo cursor
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: object, additionalProperties: { type: array, items: { type: object } } }
+                  nextCursor: { type: string }
+
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+
+  parameters:
+    id:
+      name: id
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+    limit:
+      name: limit
+      in: query
+      schema: { type: integer, default: 50, maximum: 200 }
+    idempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, format: uuid }
+
+  responses:
+    AuthTokens:
+      description: Tokens emitidos
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: object
+                properties:
+                  accessToken: { type: string }
+                  refreshToken: { type: string }
+                  expiresIn: { type: integer, examples: [900] }
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              type: { type: string }
+              title: { type: string }
+              status: { type: integer }
+              detail: { type: string }
+
+  schemas:
+    UserProfile:
+      type: object
+      properties:
+        displayName: { type: string }
+        birthDate: { type: string, format: date }
+        sex: { type: string, enum: [M, F, X] }
+        heightCm: { type: number }
+        experience: { type: string, enum: [BEGINNER, INTERMEDIATE, ADVANCED] }
+        primaryGoal: { type: string, enum: [HYPERTROPHY, STRENGTH, CUTTING, RECOMP, ENDURANCE, POWERLIFTING, CROSS_TRAINING, WEIGHT_LOSS] }
+        injuries: { type: array, items: { type: string } }
+        gymName: { type: string }
+        availableEquipment: { type: array, items: { type: string } }
+        weeklyDays: { type: integer }
+        preferredUnit: { type: string, enum: [kg, lb] }
+
+    Exercise:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        slug: { type: string }
+        name: { type: string }
+        primaryMuscles: { type: array, items: { type: string } }
+        secondaryMuscles: { type: array, items: { type: string } }
+        equipment: { type: string }
+        difficulty: { type: string }
+        type: { type: string }
+        instructions: { type: array, items: { type: string } }
+        commonMistakes: { type: array, items: { type: string } }
+        tips: { type: array, items: { type: string } }
+        media:
+          type: array
+          items:
+            type: object
+            properties:
+              kind: { type: string, enum: [GIF, VIDEO, THUMB] }
+              url: { type: string }
+
+    RoutineInput:
+      type: object
+      required: [id, name, exercises]
+      properties:
+        id: { type: string, format: uuid }
+        name: { type: string }
+        description: { type: string }
+        exercises:
+          type: array
+          items:
+            type: object
+            required: [id, exerciseId, position, sets]
+            properties:
+              id: { type: string, format: uuid }
+              exerciseId: { type: string, format: uuid }
+              position: { type: integer }
+              groupId: { type: [string, "null"], format: uuid }
+              groupType: { type: [string, "null"], enum: [SUPERSET, DROPSET, GIANT_SET, CIRCUIT, null] }
+              restSeconds: { type: integer }
+              notes: { type: string }
+              sets:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    setNumber: { type: integer }
+                    setType: { type: string, enum: [NORMAL, WARMUP, DROP, FAILURE, AMRAP] }
+                    targetWeightKg: { type: number }
+                    targetRepsMin: { type: integer }
+                    targetRepsMax: { type: integer }
+                    targetRpe: { type: number }
+                    targetRir: { type: integer }
+                    tempo: { type: string, examples: ["3-1-1-0"] }
+
+    SetLogInput:
+      type: object
+      required: [id, sessionExerciseId, setNumber, weightKg, reps, performedAt]
+      properties:
+        id: { type: string, format: uuid }
+        sessionExerciseId: { type: string, format: uuid }
+        setNumber: { type: integer, minimum: 1 }
+        setType: { type: string, enum: [NORMAL, WARMUP, DROP, FAILURE, AMRAP] }
+        weightKg: { type: number, minimum: 0 }
+        reps: { type: integer, minimum: 0 }
+        rpe: { type: number, minimum: 1, maximum: 10 }
+        rir: { type: integer, minimum: 0 }
+        tempo: { type: string }
+        restSeconds: { type: integer }
+        durationSeconds: { type: integer }
+        notes: { type: string }
+        performedAt: { type: string, format: date-time }
+
+    SetLog:
+      allOf:
+        - { $ref: "#/components/schemas/SetLogInput" }
+        - type: object
+          properties:
+            isPersonalRecord: { type: boolean }
+            pr:
+              type: [object, "null"]
+              properties:
+                kind: { type: string, enum: [WEIGHT, REPS, VOLUME, E1RM, DURATION] }
+                value: { type: number }
+                previous: { type: number }
+
+    WorkoutSummary:
+      type: object
+      properties:
+        durationSec: { type: integer }
+        totalVolumeKg: { type: number }
+        totalSets: { type: integer }
+        personalRecords: { type: array, items: { type: object } }
+        xpEarned: { type: integer }
+        streak: { type: integer }
+
+    AiProposal:
+      type: object
+      properties:
+        proposalId: { type: string, format: uuid }
+        explanation: { type: string }
+        estimatedMinutes: { type: integer }
+        changes:
+          type: array
+          items:
+            type: object
+            properties:
+              op: { type: string, enum: [remove, replace, adjust_sets, adjust_rest] }
+              target: { type: string, description: routineExerciseId }
+              replacement: { type: [string, "null"], description: exerciseId nuevo }
+              reason: { type: string }
+
+    SyncMutation:
+      type: object
+      required: [mutationId, entity, op, payload, clientTs]
+      properties:
+        mutationId: { type: string, format: uuid }
+        entity: { type: string, enum: [routine, routine_exercise, set_template, workout_session, session_exercise, set_log, body_metric, meal_log, water_log, goal, progress_photo] }
+        op: { type: string, enum: [create, update, delete] }
+        payload: { type: object }
+        clientTs: { type: string, format: date-time }
